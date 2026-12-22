@@ -24,7 +24,11 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .in{max-width:940px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--brand);color:var(--on);padding-block:28px 24px}
+header{background:var(--brand);color:var(--on);padding-top:28px}
+#cats{display:block;width:172px;margin:10px 0 0 auto}
+.body{transform-box:fill-box;transform-origin:bottom;animation:br 4s ease-in-out infinite}.z path{animation:zz 4s ease-in-out infinite}.z path+path{animation-delay:.6s}
+@keyframes br{50%{transform:scaleY(1.035)}}@keyframes zz{0%,100%{opacity:.15}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.body,.z path{animation:none}}
 header :focus-visible{outline-color:var(--on)}
 .top{display:flex;justify-content:space-between;align-items:end;gap:16px}
 h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0}
@@ -83,6 +87,20 @@ textarea{resize:vertical;min-height:150px}
 <header><div class="in">
   <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="84" height="84"><div class="ttl"><p id="us">Diego &amp; Laura</p><h1>Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offene Artikel"></div></div>
   <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"></form>
+  <svg id="cats" viewBox="0 0 236 78" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<g><path class="body" fill="#1d1f22" stroke="#0d0e10" d="M7 73C2 42 24 21 54 21c30 0 46 22 46 52z"/>
+<path fill="none" stroke="#0d0e10" d="M34 72c-2-14 8-24 21-24"/>
+<path fill="#1d1f22" stroke="#0d0e10" d="M74 43l1-17q8 1 13 9 6-1 11 0 6-8 13-8l0 18q4 6 3 13-3 14-22 14T71 57q0-8 3-14z"/>
+<path fill="#6d4a52" d="M78 39l1-8q4 2 6 6zM109 40v-8q-4 1-7 5z"/>
+<g fill="none" stroke="#cfd6d3" stroke-width="2.2"><path d="M79 53q4 4 8 0M98 53q4 4 8 0M89 62q2 2 4 0 2 2 4 0"/></g><path fill="#ff9e9e" d="M90.500 57.500h5l-2.500 3z"/>
+<path fill="none" stroke="#0d0e10" stroke-width="13" d="M14 68q20 5 48 0"/><path fill="none" stroke="#1d1f22" stroke-width="8.500" d="M14 68q20 5 48 0"/></g>
+<g transform="matrix(-1 0 0 1 234 0)"><path class="body" fill="#fff" stroke="#4c6b60" d="M7 73C2 42 24 21 54 21c30 0 46 22 46 52z"/>
+<path fill="none" stroke="#4c6b60" d="M34 72c-2-14 8-24 21-24"/>
+<path fill="#fff" stroke="#4c6b60" d="M74 43l1-17q8 1 13 9 6-1 11 0 6-8 13-8l0 18q4 6 3 13-3 14-22 14T71 57q0-8 3-14z"/>
+<path fill="#ffc2c2" d="M78 39l1-8q4 2 6 6zM109 40v-8q-4 1-7 5z"/>
+<g fill="none" stroke="#4c6b60" stroke-width="2.2"><path d="M79 53q4 4 8 0M98 53q4 4 8 0M89 62q2 2 4 0 2 2 4 0"/></g><path fill="#ff9e9e" d="M90.500 57.500h5l-2.500 3z"/>
+<path fill="none" stroke="#4c6b60" stroke-width="13" d="M14 68q20 5 48 0"/><path fill="none" stroke="#fff" stroke-width="8.500" d="M14 68q20 5 48 0"/></g></g>
+<g class="z" fill="none" stroke="#0f3a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M114 12h6l-6 7h6"/><path d="M126 2h8l-8 8h8"/></g></svg>
 </div></header>
 <main class="in">
   <div id="sug" class="chips" aria-label="Vorschläge"></div>
