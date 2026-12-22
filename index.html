@@ -27,8 +27,8 @@ header{background:var(--lemon);color:var(--on);padding-block:28px 24px}
 header :focus-visible{outline-color:var(--on)}
 .top{display:flex;justify-content:space-between;align-items:end;gap:16px}
 h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0}
-.top{align-items:center}.ttl{flex:1}#logo{flex:none;width:92px;height:92px;border-radius:50%}
-#state{margin:6px 0 0}
+.top{align-items:center}.ttl{flex:1}#logo{flex:none;width:84px;height:84px;border-radius:22px}
+#state{margin:4px 0 0}#us{margin:0 0 2px;font-weight:600}
 #count{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
 #addForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 #add{flex:1;height:54px;border:0;border-radius:14px;background:#fff;color:var(--on);padding:0 16px;font-size:17px}
@@ -79,7 +79,7 @@ textarea{resize:vertical;min-height:150px}
 </head>
 <body>
 <header><div class="in">
-  <div class="top"><img id="logo" src="logo.svg" alt="" width="92" height="92"><div class="ttl"><h1>Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offene Artikel"></div></div>
+  <div class="top"><img id="logo" src="logo.svg" alt="" width="84" height="84"><div class="ttl"><p id="us">Diego &amp; Laura</p><h1>Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offene Artikel"></div></div>
   <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"></form>
 </div></header>
 <main class="in">
@@ -192,7 +192,7 @@ const flush=()=>flushing??=(async()=>{
     const part=[...out].slice(0,150);
     await rpc('einkauf_push',{p_docs:part.map(([k,v])=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1),v}})});
     part.forEach(([k,v])=>{if(out.get(k)===v)out.delete(k)});cache();
-  }$('state').textContent='Gemeinsame Liste, immer aktuell';return true}catch(e){trouble(e);return false}
+  }$('state').textContent='Immer aktuell';return true}catch(e){trouble(e);return false}
 })().finally(()=>{flushing=null});
 async function pull(){
   if(pulling||document.hidden)return;pulling=true;
@@ -203,7 +203,7 @@ async function pull(){
       for(const c of['items','history'])D[c]=new Map(docs.filter(d=>d.c===c).map(d=>[d.id,d.v]));
       ready=true;cache();render();
     }
-    $('state').textContent='Gemeinsame Liste, immer aktuell';
+    $('state').textContent='Immer aktuell';
   }catch(e){trouble(e)}finally{pulling=false}
 }
 function goRemote(){
@@ -243,7 +243,7 @@ async function boot(){
   if(!db){clearTimeout(slow);return goLocal('Nur auf diesem Gerät, nicht geteilt')}
   const o=local();D.contacts=new Map(o.contacts||[]);
   db.collection('items').onSnapshot(s=>{
-    if(!s.metadata.fromCache){clearTimeout(slow);shared=true;$('state').textContent='Gemeinsame Liste, immer aktuell'}
+    if(!s.metadata.fromCache){clearTimeout(slow);shared=true;$('state').textContent='Immer aktuell'}
     if(!s.metadata.fromCache||s.docs.length)ready=true;
     fill('items',s);
   },()=>{clearTimeout(slow);ready=false;$('state').textContent='Verbindung verloren. Bitte Seite neu laden.'});
