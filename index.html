@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Unsere Einkaufsliste</title>
-<meta name="claude:search" content="Gemeinsame Einkaufsliste für zwei. Artikel eintippen, sie werden nach Ladenabteilung sortiert und beim Einkaufen abgehakt. Liste oder Erinnerung per WhatsApp oder SMS verschicken, oder als PDF speichern. Schlichte weisse Seite mit zitronengelbem Kopf. Shopping list, grocery list, Einkaufszettel, wie Bring.">
+<meta name="claude:search" content="Gemeinsame Einkaufsliste für zwei. Artikel eintippen, sie werden nach Ladenabteilung sortiert und beim Einkaufen abgehakt. Liste oder Erinnerung per WhatsApp oder SMS verschicken, oder als PDF speichern. Schlichte weisse Seite mit mintgrünem Kopf. Shopping list, grocery list, Einkaufszettel, wie Bring.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Einkauf">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15140e);--ink:light-dark(#17160f,#f6f3e4);--mute:light-dark(#66645a,#aaa694);--line:light-dark(#e8e6dc,#34322a);--soft:light-dark(#f6f4ea,#24221a);--lemon:#ffdc3c;--on:#17160f;--bad:light-dark(#b3261e,#ff9a8f)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1814);--ink:light-dark(#0f2a22,#eaf6ef);--mute:light-dark(#566861,#9db3a9);--line:light-dark(#dfe8e3,#263a33);--soft:light-dark(#edf6f1,#182b24);--brand:#b8f2d0;--on:#0f3a30;--bad:light-dark(#b3261e,#ff9a8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -23,7 +23,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .in{max-width:940px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--lemon);color:var(--on);padding-block:28px 24px}
+header{background:var(--brand);color:var(--on);padding-block:28px 24px}
 header :focus-visible{outline-color:var(--on)}
 .top{display:flex;justify-content:space-between;align-items:end;gap:16px}
 h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0}
@@ -32,7 +32,7 @@ h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacin
 #count{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
 #addForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 #add{flex:1;height:54px;border:0;border-radius:14px;background:#fff;color:var(--on);padding:0 16px;font-size:17px}
-#note{flex:1 0 100%;height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);padding:0 16px}#note::placeholder{color:#4d4a3c}
+#note{flex:1 0 100%;height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);padding:0 16px}#note::placeholder{color:#2f5a4c}
 #add::placeholder{color:#66645a}
 #addForm button{height:54px;border-radius:14px;background:var(--on);color:#fff;font-weight:600;padding:0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -48,7 +48,7 @@ li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .tick{flex:none;width:44px;min-height:54px;display:grid;place-items:center start;padding:0}
 .tick i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
 .tick svg{width:14px;opacity:0;stroke:var(--on);fill:none;stroke-width:3.5}
-.done .tick i{background:var(--lemon);border-color:var(--lemon)}.done .tick svg{opacity:1}
+.done .tick i{background:var(--brand);border-color:var(--brand)}.done .tick svg{opacity:1}
 .item{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:8px 0;font-size:18px}
 .item b{font-weight:600;overflow-wrap:anywhere}.item small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:var(--mute)}.item span{color:var(--mute);font-size:16px;text-align:right}
 .done b{font-weight:400;color:var(--mute);text-decoration:line-through}
@@ -388,7 +388,7 @@ const loadPdf=()=>lib??=new Promise((ok,no)=>{const s=document.createElement('sc
 function makePdf(){
   const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),cl=s=>String(s).replace(/[’‘]/g,"'").replace(/[^\x20-\xff]/g,'').trim();
   const day=new Date().toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  d.setFillColor(255,220,60).rect(0,0,210,42,'F');
+  d.setFillColor(184,242,208).rect(0,0,210,42,'F');
   d.setTextColor(23,22,15).setFont('helvetica','bold').setFontSize(28).text('Einkaufsliste',18,23);
   d.setFont('helvetica','normal').setFontSize(12).text(cl(day),18,32);
   let y=56;const room=h=>{if(y+h>282){d.addPage();y=22}};

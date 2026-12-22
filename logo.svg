@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Diego und Laura">
-<path fill="#17160f" d="M0 0h512v512H0z"/>
-<path fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" d="M126 120v272h262"/>
-<path fill="#ffdc3c" stroke="#ffdc3c" stroke-width="20" stroke-linejoin="round" d="M200 101h78a111 111 0 0 1 0 222h-78z"/>
-<path fill="#17160f" d="M284 264c-62-38-58-88-26-88 12 0 21 7 26 17 5-10 14-17 26-17 32 0 36 50-26 88z"/>
-</svg>
+<svg role="img" aria-label="Diego und Laura" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#0f4a3c" d="M0 0h512v512H0z"/>
+<path fill="none" stroke="#b8f2d0" stroke-width="30" stroke-linecap="round" d="M186 196v-28a70 70 0 0 1 140 0v28"/>
+<path fill="#b8f2d0" stroke="#b8f2d0" stroke-width="36" stroke-linejoin="round" d="M128 196h256l18 208H110z"/>
+<path fill="none" stroke="#0f4a3c" stroke-width="32" stroke-linejoin="round" stroke-linecap="round" d="M160 248v116h20a58 58 0 0 0 0-116zM292 248v116h60"/>
+<path fill="#ff7d52" transform="translate(12 2)" d="M334 306c-34-21-32-50-14-50 7 0 12 4 14 10 2-6 7-10 14-10 18 0 20 29-14 50z"/></svg>
