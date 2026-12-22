@@ -10,6 +10,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Einkauf">
+<meta name="theme-color" content="#b8f2d0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1814);--ink:light-dark(#0f2a22,#eaf6ef);--mute:light-dark(#566861,#9db3a9);--line:light-dark(#dfe8e3,#263a33);--soft:light-dark(#edf6f1,#182b24);--brand:#b8f2d0;--on:#0f3a30;--bad:light-dark(#b3261e,#ff9a8f)}
@@ -39,7 +40,8 @@ h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacin
 #sug{padding-top:18px}
 .chip{min-height:44px;padding:0 15px;border-radius:22px;background:var(--soft);font-weight:600;overflow-wrap:anywhere}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#list{padding-top:12px}
+main{display:flex;flex-direction:column}#list{padding-top:12px}
+#push{order:1;margin-top:32px;padding:14px 16px;border-radius:14px;background:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}#push.ask{order:-1;margin-top:18px}#push p{margin:0;flex:1 1 200px}#push.ask p{flex-basis:100%}
 @media(min-width:760px){#groups{columns:2;column-gap:48px}}
 section{break-inside:avoid;padding-top:20px}
 h2{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 2px}
@@ -84,6 +86,7 @@ textarea{resize:vertical;min-height:150px}
 </div></header>
 <main class="in">
   <div id="sug" class="chips" aria-label="Vorschläge"></div>
+  <div id="push" hidden><p id="pushT" role="status"></p><button class="text" id="pushOn"></button><button class="text" id="pushNo">Später</button></div>
   <div id="list">
     <div id="empty" hidden><h2>Nichts einzukaufen</h2><p>Oben eintippen oder einen Vorschlag antippen. Mehrere Artikel mit Komma trennen.</p></div>
     <div id="groups"></div>
@@ -124,6 +127,13 @@ textarea{resize:vertical;min-height:150px}
   <a class="main" id="pOpen" target="_blank" hidden>PDF öffnen</a>
   <button type="button" class="main sec" data-close>Zur Liste</button>
 </div></dialog>
+<dialog id="join" aria-labelledby="jT"><form class="box" id="jForm">
+  <h2 id="jT">Liste verbinden</h2>
+  <p class="hint">Füge hier euren Listen-Link ein, zum Beispiel aus der WhatsApp-Nachricht.</p>
+  <label>Listen-Link<input id="jLink" autocomplete="off" placeholder="https://…#liste=…"></label>
+  <p class="err" id="jErr" role="alert" hidden>In diesem Text steckt kein Listen-Link.</p>
+  <button class="main">Verbinden</button><button type="button" class="main sec" id="jNew">Neue Liste beginnen</button>
+</form></dialog>
 <div id="toast" popover="manual" role="status"><span id="tMsg"></span><button class="text" id="undo">Rückgängig</button></div>
 
 <script src="config.js"></script>
@@ -177,9 +187,9 @@ function goLocal(msg){
 }
 
 /* ---------- Supabase: Zugriff nur mit dem geheimen Schlüssel aus dem Link ---------- */
-const out=new Map();let listKey='',ver=0,flushing=null,pulling=false;
+const out=new Map();let news=[],listKey='',ver=0,flushing=null,pulling=false;
 const fromHash=()=>location.hash.match(/^#(liste|pdf)=([a-z0-9]{32})$/);
-const cache=()=>{try{localStorage.setItem('einkauf-r-'+listKey,JSON.stringify({items:[...D.items],history:[...D.history],out:[...out]}))}catch{}};
+const cache=()=>{try{localStorage.setItem('einkauf-r-'+listKey,JSON.stringify({items:[...D.items],history:[...D.history],out:[...out],news}))}catch{}};
 async function rpc(fn,body){
   const h={'content-type':'application/json',apikey:CFG.key};if(CFG.key.startsWith('ey'))h.authorization='Bearer '+CFG.key;
   const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify({p_key:listKey,...body}),signal:AbortSignal.timeout?.(12000)});
@@ -192,7 +202,7 @@ const flush=()=>flushing??=(async()=>{
     const part=[...out].slice(0,150);
     await rpc('einkauf_push',{p_docs:part.map(([k,v])=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1),v}})});
     part.forEach(([k,v])=>{if(out.get(k)===v)out.delete(k)});cache();
-  }$('state').textContent='Immer aktuell';return true}catch(e){trouble(e);return false}
+  }if(news.length)tell();$('state').textContent='Immer aktuell';return true}catch(e){trouble(e);return false}
 })().finally(()=>{flushing=null});
 async function pull(){
   if(pulling||document.hidden)return;pulling=true;
@@ -206,21 +216,83 @@ async function pull(){
     $('state').textContent='Immer aktuell';
   }catch(e){trouble(e)}finally{pulling=false}
 }
-function goRemote(){
+function goRemote(fresh){
   const h=fromHash();let k=h?.[2];
   try{k=k||localStorage.getItem('einkauf-key')}catch{}
+  if(!k&&standalone&&!fresh)return askLink();
   if(!k)k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');
   listKey=k;try{localStorage.setItem('einkauf-key',k)}catch{}
   // Schlüssel bleibt in der Adresse, damit auch «Zum Home-Bildschirm» die richtige Liste öffnet
   history.replaceState(null,'','#liste='+k);
   D.contacts=new Map(local().contacts||[]);
-  try{const o=JSON.parse(localStorage.getItem('einkauf-r-'+k));if(o){D.items=new Map(o.items);D.history=new Map(o.history);o.out.forEach(x=>out.set(...x));ready=true}}catch{}
-  render();
+  try{const o=JSON.parse(localStorage.getItem('einkauf-r-'+k));if(o){D.items=new Map(o.items);D.history=new Map(o.history);o.out.forEach(x=>out.set(...x));news=o.news||[];ready=true}}catch{}
+  render();appShell();
   const first=pull();setInterval(pull,4000);
   addEventListener('online',pull);document.addEventListener('visibilitychange',pull);
   addEventListener('hashchange',()=>{const n=fromHash();if(!n)return;if(n[2]!==listKey)location.reload();else if(n[1]==='pdf'){history.replaceState(null,'','#liste='+listKey);showPdf()}});
   if(h?.[1]==='pdf')showPdf(first);
 }
+
+/* ---------- App auf dem Home-Bildschirm und Mitteilungen ---------- */
+const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
+let device=mem('einkauf-geraet');
+if(!device){device=[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');mem('einkauf-geraet',device)}
+function askLink(){
+  $('state').textContent='Noch keine Liste verbunden';$('join').showModal();
+  $('join').oncancel=e=>e.preventDefault();
+  $('jForm').onsubmit=e=>{e.preventDefault();const m=$('jLink').value.match(/(?:liste|pdf)=([a-z0-9]{32})/);$('jErr').hidden=!!m;if(m){mem('einkauf-key',m[1]);$('join').close();goRemote()}};
+  $('jNew').onclick=()=>{$('join').close();goRemote(true)};
+}
+let swReg,vapid='';
+async function call(action,more,opt){
+  const r=await fetch(CFG.url.replace(/\/$/,'')+'/functions/v1/einkauf-push',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.key},body:JSON.stringify({action,list:listKey,device,...more}),...opt});
+  if(!r.ok)throw Error(action+' '+r.status);return r.json();
+}
+const getKey=async()=>{try{vapid=(await call('key')).key||''}catch(e){if(/ 40[14]$/.test(e.message))news=[]}};
+async function tell(){
+  if(!vapid)await getKey();if(!vapid||!news.length)return;const ids=news.slice(0,200);news=news.slice(200);cache();
+  try{await call('news',{ids},{keepalive:true})}catch{news=[...ids,...news].slice(-200);cache()}
+}
+async function appShell(){
+  // iPhone: die App hat einen eigenen Speicher, darum muss der Listen-Link in der Startadresse stehen
+  const base=location.href.split('#')[0].split('?')[0],l=document.createElement('link');l.rel='manifest';
+  l.href=ios?'data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'Einkauf',short_name:'Einkauf',display:'standalone',start_url:base+'#liste='+listKey,scope:base,background_color:'#b8f2d0',theme_color:'#b8f2d0',icons:[{src:new URL('icon.png',base).href,sizes:'180x180',type:'image/png'},{src:new URL('icon-512.png',base).href,sizes:'512x512',type:'image/png'}]})):'manifest.webmanifest';
+  document.head.append(l);
+  try{swReg=await navigator.serviceWorker?.register('sw.js')}catch{}
+  await getKey();if(!vapid)return;
+  if(news.length&&!out.size)tell();
+  if(mem('einkauf-push')==='1'&&canPush()&&Notification.permission==='granted')try{await subscribe(false)}catch{}
+  drawPush();
+}
+const canPush=()=>!!swReg&&'PushManager'in window&&'Notification'in window;
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function subscribe(hello){
+  await navigator.serviceWorker.ready;let s=await swReg.pushManager.getSubscription();
+  const old=s?.options?.applicationServerKey;
+  if(s&&old&&String(new Uint8Array(old))!==String(bytes(vapid))){await s.unsubscribe();s=null}
+  s=s||await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(vapid)});
+  const a=await call('on',{sub:s.toJSON(),hello});if(hello&&!(a.status>=200&&a.status<300))throw Error('push '+a.status);
+  mem('einkauf-push','1');
+}
+function drawPush(msg){
+  const on=mem('einkauf-push')==='1'&&canPush()&&Notification.permission==='granted',blocked='Notification'in window&&Notification.permission==='denied',later=mem('einkauf-push-spaeter');
+  const need=!canPush();$('push').hidden=!vapid||need&&!ios;
+  $('push').classList.toggle('ask',!on&&!later);$('pushNo').hidden=on||!!later;$('pushOn').hidden=need||blocked;
+  $('pushOn').textContent=on?'Ausschalten':'Einschalten';
+  $('pushT').textContent=msg||(need?'Mitteilungen gibt es auf dem iPhone nur in der App: Leg die Seite über Teilen auf den Home-Bildschirm und öffne sie dort.':blocked?'Mitteilungen sind blockiert. Erlaube sie in den Einstellungen deines Handys für diese App.':on?'Mitteilungen sind eingeschaltet.':'Mitteilung bekommen, wenn etwas Neues auf der Liste steht?');
+}
+$('pushNo').onclick=()=>{mem('einkauf-push-spaeter','1');drawPush()};
+$('pushOn').onclick=async()=>{
+  $('pushOn').disabled=true;
+  try{
+    if(mem('einkauf-push')==='1'){mem('einkauf-push',null);mem('einkauf-push-spaeter','1');await call('off');await(await swReg.pushManager.getSubscription())?.unsubscribe();drawPush('Mitteilungen sind ausgeschaltet.')}
+    else if(await Notification.requestPermission()!=='granted')drawPush();
+    else{drawPush('Wird eingeschaltet …');await subscribe(true);drawPush()}
+  }catch{drawPush('Das hat nicht geklappt. Bitte später nochmals versuchen.')}
+  $('pushOn').disabled=false;
+};
 const linkTo=kind=>listKey?location.href.split('#')[0]+'#'+kind+'='+listKey:kind==='liste'?CFG.link||'':'';
 let pdfUrl;
 async function showPdf(wait){
@@ -279,9 +351,10 @@ function addText(t){
     const old=[...D.items].find(([,x])=>x.name.toLowerCase()===name.toLowerCase());
     if(old){
       const[id,x]=old;if(!x.done&&!note&&!qty)dup.push(name);
+      if(x.done&&remote)news.push(id);
       if(x.done||qty&&qty!==x.qty||note&&note!==x.note)write('items',id,{...x,done:false,qty:qty||(x.done?'':x.qty),note:note||(x.done?'':x.note||'')});
     }else{
-      const cat=catOf(name);write('items',uid(),{name,qty,note,cat,done:false,t:Date.now()+i});learn(name,cat,1);
+      const cat=catOf(name),id=uid();if(remote)news.push(id);write('items',id,{name,qty,note,cat,done:false,t:Date.now()+i});learn(name,cat,1);
     }
   });
   if(dup.length)toast(dup.join(', ')+(dup.length>1?' stehen':' steht')+' schon auf der Liste');
