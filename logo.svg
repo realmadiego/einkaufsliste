@@ -3,7 +3,7 @@
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4f9fe0"/><stop offset="1" stop-color="#c4e6f8"/></linearGradient>
 <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#3f9dc6"/><stop offset="1" stop-color="#176a94"/></linearGradient>
 <clipPath id="fm"><path d="M-86-30h172v34c0 62-38 92-86 92s-86-30-86-92z"/></clipPath>
-<clipPath id="fh"><ellipse rx="80" ry="86"/></clipPath>
+<clipPath id="fh"><path d="M-76-10C-76-62-44-88 0-88S76-62 76-10C76 42 38 98 0 98S-76 42-76-10z"/></clipPath>
 <clipPath id="cap"><path d="M-92-34C-98-104-54-136 0-136s98 32 92 102q-92-30-184 0z"/></clipPath></defs>
 <g clip-path="url(#r)" stroke-linecap="round" stroke-linejoin="round">
 <path fill="url(#sky)" d="M0 0h512v240H0z"/>
@@ -42,19 +42,19 @@
 <path fill="#7b4029" d="M-104-24c22-44 186-46 208-2 5 12-4 17-15 13-54-20-124-20-178 1-11 4-20 0-15-12z"/>
 <path fill="#f5e6d2" stroke="#4b2415" stroke-width="4" d="M0-64c-30-20-23-44-7-41q5 1 7 7 2-6 7-7c16-3 23 21-7 41z"/></g></g>
 <!-- sie -->
-<g transform="translate(166 286) rotate(13) scale(1.13)">
+<g transform="translate(168 280) rotate(12) scale(1.12)">
 <path fill="#24242a" d="M-170 300c0-130 50-206 166-206s150 76 156 206z"/>
 <path fill="#a9c4ea" d="M-40 130h80v160h-80z"/>
-<path fill="#e6ab88" d="M-30 66h60v62q-30 28-60 0z"/><path fill="#d19270" stroke="none" d="M-27 84q27 14 54 0v14q-27 16-54 0z"/>
+<path fill="#e6ab88" d="M-30 66h60v62q-30 28-60 0z"/><path fill="#d19270" stroke="none" d="M-27 92q27 14 54 0v12q-27 16-54 0z"/>
 <path fill="#fff" d="M-32 104l32 42-28 26-20-48zM32 104L0 146l28 26 20-48z"/>
 <path fill="#f3e8d6" stroke-width="6" d="M-34 170A17 17 0 0 1 -31 203A17 17 0 0 1 -29 237A17 17 0 0 1 -26 270A17 17 0 0 1 -58 270A17 17 0 0 1 -90 270A17 17 0 0 1 -92 240A17 17 0 0 1 -94 210A17 17 0 0 1 -96 180A17 17 0 0 1 -128 160A17 17 0 0 1 -112 122A17 17 0 0 1 -91 109A17 17 0 0 1 -70 96A17 17 0 0 1 -34 92A17 17 0 0 1 -34 118A17 17 0 0 1 -34 144A17 17 0 0 1 -34 170z"/><path fill="#f3e8d6" stroke-width="6" d="M34 92A17 17 0 0 1 66 98A17 17 0 0 1 98 120A17 17 0 0 1 108 152A17 17 0 0 1 84 172A17 17 0 0 1 81 205A17 17 0 0 1 77 237A17 17 0 0 1 74 270A17 17 0 0 1 48 270A17 17 0 0 1 22 270A17 17 0 0 1 23 237A17 17 0 0 1 23 203A17 17 0 0 1 24 170A17 17 0 0 1 27 144A17 17 0 0 1 31 118A17 17 0 0 1 34 92z"/>
-<path fill="#2a1f1c" d="M-84 6C-100-70-56-101 0-101S100-70 84 6z"/>
-<ellipse cx="-81" cy="10" rx="11" ry="17" fill="#efb595"/><ellipse cx="81" cy="10" rx="11" ry="17" fill="#efb595"/>
-<ellipse rx="80" ry="86" fill="#f9cfb0"/>
-<g clip-path="url(#fh)" stroke="none"><path fill="#eeb795" d="M-90-20h14q-4 76 40 104l-12 16q-46-30-42-120z"/>
+<path fill="#2a1f1c" d="M-79 2C-94-70-54-102 0-102S94-70 79 2z"/>
+<ellipse cx="-76" cy="8" rx="11" ry="17" fill="#efb595"/><ellipse cx="76" cy="8" rx="11" ry="17" fill="#efb595"/>
+<path d="M-76-10C-76-62-44-88 0-88S76-62 76-10C76 42 38 98 0 98S-76 42-76-10z" fill="#f9cfb0"/>
+<g clip-path="url(#fh)" stroke="none"><path fill="#eeb795" d="M-90-20h22q-4 66 44 108l-10 14q-56-40-56-122z"/>
 <path fill="#2a1f1c" d="M-90 0q14-4 18-24 12-34 72-36 60 2 72 36 4 20 18 24v-100H-90z"/>
 <path fill="none" stroke="#6b544b" stroke-width="4.500" d="M-62-38q10-28 36-40M62-38q-10-28-36-40"/></g>
-<path fill="none" d="M-80 0a80 86 0 0 0 160 0"/>
+<path fill="none" d="M-76-10C-76 42-38 98 0 98S76 42 76-10"/>
 <path fill="none" stroke="#c98a69" stroke-width="5" d="M-5 20q-7 13 2 15 7 3 12-1"/>
 <path fill="#d4736b" stroke="none" d="M-28 52q17-7 28-2 12-5 26-3-10 18-26 18-18 0-28-13z"/><path fill="none" stroke="#8a3634" stroke-width="4.500" d="M-33 49q34 13 64-5"/>
 <path fill="none" stroke="#3a2a24" stroke-width="6" d="M-60-33q18-10 38-2M22-35q20-8 38 2"/>
