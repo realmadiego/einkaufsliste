@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Diego und Laura">
-<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#17644f"/><stop offset="1" stop-color="#0a382c"/></linearGradient></defs>
-<path fill="url(#g)" d="M0 0h512v512H0z"/>
-<path fill="none" stroke="#b8f2d0" stroke-width="24" stroke-linecap="round" d="M164 190c0-128 184-128 184 0"/>
-<path fill="#b8f2d0" d="M148 172h216a54 54 0 0 1 54 48l14 160a56 56 0 0 1-56 60H136a56 56 0 0 1-56-60l14-160a54 54 0 0 1 54-48z"/>
-<path fill="none" stroke="#0f4a3c" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" d="M138 252v108h16a54 54 0 0 0 0-108zM324 252v108h52"/>
-<path fill="#ff7d52" transform="translate(266 307) scale(.68)" d="M0 44c-62-38-58-88-26-88 12 0 21 7 26 17 5-10 14-17 26-17 32 0 36 50-26 88z"/>
+<path fill="#0f4a3c" d="M0 0h512v512H0z"/>
+<path fill="none" stroke="#b8f2d0" stroke-width="30" stroke-linecap="round" d="M186 196v-28a70 70 0 0 1 140 0v28"/>
+<path fill="#b8f2d0" stroke="#b8f2d0" stroke-width="36" stroke-linejoin="round" d="M128 196h256l18 208H110z"/>
+<g transform="translate(-3 -4)"><path fill="#0f4a3c" fill-rule="evenodd" d="M128 246h46a60 60 0 0 1 0 120h-46zM158 274v64h15a32 32 0 0 0 0-64zM314 246h30v92h46v28h-76z"/>
+<path fill="#ff7d52" transform="translate(274 308) scale(.62)" d="M0 44c-62-38-58-88-26-88 12 0 21 7 26 17 5-10 14-17 26-17 32 0 36 50-26 88z"/></g>
 </svg>
