@@ -49,6 +49,7 @@ h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacin
 .chip{min-height:44px;padding:0 15px;border-radius:22px;background:var(--soft);font-weight:600;overflow-wrap:anywhere}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 main{display:flex;flex-direction:column}#list{padding-top:12px}
+#conn{order:2;margin-top:12px;text-align:center}
 #push{order:1;margin-top:32px;padding:14px 16px;border-radius:14px;background:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}#push.ask{order:-1;margin-top:18px}#push p{margin:0;flex:1 1 200px}#push.ask p{flex-basis:100%}
 @media(min-width:760px){#groups{columns:2;column-gap:48px}}
 section{break-inside:avoid;padding-top:20px}
@@ -115,6 +116,7 @@ textarea{resize:vertical;min-height:150px}
     <div id="groups"></div>
     <div id="doneBox" hidden><div class="row"><h2 id="doneT">Im Korb</h2><button class="text" id="clear">Erledigte entfernen</button></div><ul id="done"></ul></div>
   </div>
+  <div id="conn" hidden><button class="text" id="openJoin">Geräte verbinden</button></div>
 </main>
 <div id="bar"><div class="in"><button class="main" id="openSend">Liste oder Erinnerung senden</button></div></div>
 
@@ -152,11 +154,13 @@ textarea{resize:vertical;min-height:150px}
   <button type="button" class="main sec" data-close>Zur Liste</button>
 </div></dialog>
 <dialog id="join" aria-labelledby="jT"><form class="box" id="jForm">
-  <h2 id="jT">DiLa verbinden</h2>
-  <p class="hint">Füge hier euren DiLa-Link ein, zum Beispiel aus der WhatsApp-Nachricht.</p>
+  <div class="row"><h2 id="jT">DiLa verbinden</h2><button type="button" class="x" id="jX" data-close aria-label="Schliessen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+  <div id="jOwn"><button type="button" class="main" id="jCopy">Link dieser Liste kopieren</button><p class="hint" style="margin-top:8px">Damit verbindest du ein anderes Gerät mit genau dieser Liste.</p></div>
+  <p class="hint" id="jHint"></p>
   <label>DiLa-Link<input id="jLink" autocomplete="off" placeholder="https://…#liste=…"></label>
   <p class="err" id="jErr" role="alert" hidden>In diesem Text steckt kein DiLa-Link.</p>
-  <button class="main">Verbinden</button><button type="button" class="main sec" id="jNew">Neue Liste beginnen</button>
+  <label class="check" id="jTakeL"><input type="checkbox" id="jTake"><span id="jTakeT"></span></label>
+  <button class="main" id="jGo">Verbinden</button><button type="button" class="main sec" id="jNew">Neue Liste beginnen</button>
 </form></dialog>
 <div id="toast" popover="manual" role="status"><span id="tMsg"></span><button class="text" id="undo">Rückgängig</button></div>
 
@@ -255,14 +259,16 @@ function goRemote(fresh){
   const h=fromHash();page=pageById(h?.[3]||location.hash.match(/^#seite=([a-z]+)$/)?.[1]||(h?'einkauf':mem('einkauf-seite')))||PAGES[0];drawPage();
   let k=h?.[2];
   try{k=k||localStorage.getItem('einkauf-key')}catch{}
-  if(!k&&standalone&&!fresh)return askLink();
+  // App auf dem iPhone: ein später verbundener Link gilt vor dem in der Startadresse
+  if(ios&&standalone)try{k=localStorage.getItem('einkauf-key')||k}catch{}
+  if(!k&&!fresh)return askLink();
   if(!k)k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');
   listKey=k;try{localStorage.setItem('einkauf-key',k)}catch{}
   // Schlüssel bleibt in der Adresse, damit auch «Zum Home-Bildschirm» die richtige Liste öffnet
   setHash();
   D.contacts=new Map(local().contacts||[]);
   try{const o=JSON.parse(localStorage.getItem('einkauf-r-'+k));if(o){D.items=new Map(o.items);D.history=new Map(o.history);o.out.forEach(x=>out.set(...x));news=o.news||[];ready=true}}catch{}
-  render();appShell();
+  $('conn').hidden=false;render();appShell();
   const first=pull();setInterval(pull,4000);
   addEventListener('online',pull);document.addEventListener('visibilitychange',pull);
   addEventListener('hashchange',()=>{const n=fromHash(),q=location.hash.match(/^#seite=([a-z]+)$/);if(q)return goPage(q[1]);if(!n)return;if(n[2]!==listKey)return location.reload();goPage(n[3]||'einkauf');if(n[1]==='pdf')showPdf()});
@@ -277,11 +283,28 @@ const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?loca
 let device=mem('einkauf-geraet');
 if(!device){device=[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');mem('einkauf-geraet',device)}
 function askLink(){
-  $('state').textContent='Noch keine Liste verbunden';$('join').showModal();
-  $('join').oncancel=e=>e.preventDefault();
-  $('jForm').onsubmit=e=>{e.preventDefault();const m=$('jLink').value.match(/(?:liste|pdf)=([a-z0-9]{32})/);$('jErr').hidden=!!m;if(m){mem('einkauf-key',m[1]);$('join').close();goRemote()}};
-  $('jNew').onclick=()=>{$('join').close();goRemote(true)};
+  const own=!!listKey,n=D.items.size;
+  if(!own)$('state').textContent='Noch keine Liste verbunden';
+  $('jOwn').hidden=$('jX').hidden=!own;$('jNew').hidden=own;$('jGo').classList.toggle('sec',own);
+  $('jHint').textContent=own?'Oder dieses Gerät mit einer anderen Liste verbinden: Füge hier ihren DiLa-Link ein.':'Füge hier euren DiLa-Link ein. Du findest ihn auf dem Gerät, das schon verbunden ist, unten bei «Geräte verbinden».';
+  $('jTakeL').hidden=!own||!n;$('jTake').checked=false;$('jTakeT').textContent=n===1?'1 Eintrag von hier mitnehmen':n+' Einträge von hier mitnehmen';
+  $('jLink').value='';$('jErr').hidden=true;$('join').showModal();
 }
+$('openJoin').onclick=askLink;
+$('join').oncancel=e=>{if(!listKey)e.preventDefault()};
+$('jCopy').onclick=async()=>{const l=location.href.split('#')[0]+'#liste='+listKey;try{await navigator.clipboard.writeText(l);toast('Link kopiert')}catch{$('jLink').value=l;$('jLink').select();toast('Link ist markiert, bitte selbst kopieren')}};
+$('jNew').onclick=()=>{$('join').close();goRemote(true)};
+$('jForm').onsubmit=e=>{
+  e.preventDefault();const k=$('jLink').value.match(/(?:liste|pdf)=([a-z0-9]{32})(?![a-z0-9])/)?.[1],bad=!k?'In diesem Text steckt kein DiLa-Link.':k===listKey?'Dieses Gerät ist schon mit dieser Liste verbunden.':'';
+  $('jErr').textContent=bad;$('jErr').hidden=!bad;if(bad)return;
+  if(listKey&&$('jTake').checked)try{
+    const o=JSON.parse(localStorage.getItem('einkauf-r-'+k))||{items:[],history:[],out:[]},mine=[...D.items];
+    localStorage.setItem('einkauf-r-'+k,JSON.stringify({...o,items:[...o.items,...mine],out:[...o.out,...mine.map(([id,x])=>['items/'+id,x])]}));
+  }catch{}
+  mem('einkauf-key',k);
+  if(!listKey){$('join').close();return goRemote()}
+  history.replaceState(null,'','#liste='+k);location.reload();
+};
 let swReg,vapid='',srv=+mem('einkauf-srv')||1,pushMsg='';
 // Seiten, für die dieses Gerät Mitteilungen will
 const wants=()=>{try{const a=JSON.parse(mem('einkauf-push-seiten'));if(Array.isArray(a))return a.filter(pageById)}catch{}return mem('einkauf-push')==='1'?['einkauf']:[]};
@@ -496,7 +519,7 @@ const remove=list=>{list.forEach(([id])=>write('items',id,null));toast(list.leng
 $('eDel').onclick=()=>{const x=D.items.get(editing);$('edit').close();if(x)remove([[editing,x]])};
 $('clear').onclick=()=>{if(ready)remove(all().filter(x=>x.done).map(({id})=>[id,D.items.get(id)]))};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&(d.id!=='join'||listKey))d.close()}));
 
 /* ---------- Senden ---------- */
 const WHEN=['heute','heute Abend','morgen','am Wochenende'];
