@@ -39,9 +39,10 @@ h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacin
 #count{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
 #addForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #add{flex:1;height:54px;border:0;border-radius:14px;background:#fff;color:var(--on);padding:0 16px;font-size:17px}
-#note{flex:1 1 calc(100% - 54px);height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);padding:0 16px}#note::placeholder{color:#2f5a4c}
+#note{flex:1 0 100%;height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);padding:0 16px}#note::placeholder{color:#2f5a4c}
 #add::placeholder{color:#66645a}
 #addForm #bell{flex:none;width:46px;height:46px;padding:0;background:#fff9;color:var(--on);display:grid;place-items:center}#addForm #bell[aria-expanded=true]{background:var(--on);color:#fff}#bell svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#dueRow{flex:1 0 100%;display:flex;align-items:center;gap:8px}#dueRow label{font-weight:600;flex:none;display:block}#dueRow input{flex:1;height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);color-scheme:light;padding:0 12px}
 #remRow{flex:1 0 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}#remRow span{flex:1 0 100%}#remRow input{height:46px;border:0;border-radius:14px;background:#fff;color:var(--on);color-scheme:light;padding:0 12px;flex:1 1 130px}
 #addForm button{height:54px;border-radius:14px;background:var(--on);color:#fff;font-weight:600;padding:0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -92,7 +93,7 @@ textarea{resize:vertical;min-height:150px}
 <header><div class="in">
   <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="72" height="72"><div class="ttl"><p id="us">DiLa</p><h1 id="h">Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offen"></div></div>
   <nav id="menu" aria-label="Seiten"></nav>
-  <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"><button type="button" id="bell" aria-label="Erinnerung einstellen" aria-expanded="false" aria-controls="remRow" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button><div id="remRow" hidden><span>Erinnern am</span><input type="date" id="rDate" aria-label="Datum der Erinnerung"><input type="time" id="rTime" aria-label="Uhrzeit der Erinnerung" value="09:00"></div></form>
+  <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"><div id="dueRow" hidden><label for="due">Erledigen am</label><input type="date" id="due"><button type="button" id="bell" aria-label="Erinnerung einstellen" aria-expanded="false" aria-controls="remRow" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button></div><div id="remRow" hidden><span>Erinnern am</span><input type="date" id="rDate" aria-label="Datum der Erinnerung"><input type="time" id="rTime" aria-label="Uhrzeit der Erinnerung" value="09:00"></div></form>
   <svg id="cats" viewBox="0 0 236 78" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <g><path class="body" fill="#1d1f22" stroke="#0d0e10" d="M7 73C2 42 24 21 54 21c30 0 46 22 46 52z"/>
 <path fill="none" stroke="#0d0e10" d="M34 72c-2-14 8-24 21-24"/>
@@ -126,6 +127,7 @@ textarea{resize:vertical;min-height:150px}
   <label id="eQtyL">Menge<input id="eQty" maxlength="30" placeholder="z. B. 500 g" autocomplete="off"></label>
   <label>Bemerkung (optional)<input id="eNote" maxlength="100" autocomplete="off"></label>
   <label id="eCatL">Abteilung<select id="eCat"></select></label>
+  <div id="eDueBox"><div class="row"><label for="eDue">Erledigen am</label><button type="button" class="text" id="eNoDue">Entfernen</button></div><input type="date" id="eDue"></div>
   <div id="eRem"><div class="row"><b>Erinnerung</b><button type="button" class="text" id="eNoRem">Entfernen</button></div><div class="two"><input type="date" id="eDate" aria-label="Datum der Erinnerung"><input type="time" id="eTime" aria-label="Uhrzeit der Erinnerung"></div><p class="err" id="eErr" role="alert" hidden></p></div>
   <div class="two"><button type="button" class="main sec" id="eDel">Löschen</button><button class="main">Speichern</button></div>
 </form></dialog>
@@ -185,7 +187,7 @@ const KEYS=CATS.flatMap(([c,k])=>k.split(' ').filter(Boolean).map(w=>[w,c])).sor
 const START=['Milch','Brot','Eier','Butter','Käse','Tomaten','Bananen','Pasta','Kaffee','Joghurt'];
 const NAMES=CATS.map(c=>c[0]);
 // Seiten der App. Einträge ohne p gehören zum Einkauf.
-const todo=(id,n)=>({id,tab:n,h:'To-Do '+n,pdf:'To-Do-Liste '+n,file:'To-Do-'+n,title:'To-Do-Liste '+n,todo:true,ph:'Was ist zu tun?',note:'Bemerkung (optional)',empty:['Alles erledigt','Oben eintippen, was ansteht. Mit der Glocke stellst du eine Erinnerung ein.'],done:'Erledigt',one:'1 Aufgabe',many:' Aufgaben',edit:'Aufgabe bearbeiten',ask:w=>`Kleine Erinnerung: Denkst du ${w} an die To-Do-Liste von ${n}?`,push:'auf der To-Do-Liste von '+n});
+const todo=(id,n)=>({id,tab:n,h:'To-Do '+n,pdf:'To-Do-Liste '+n,file:'To-Do-'+n,title:'To-Do-Liste '+n,todo:true,ph:'Was ist zu tun?',note:'Bemerkung (optional)',empty:['Alles erledigt','Oben eintippen, was ansteht. Mit Datum sortiert sich die Liste von selbst, mit der Glocke stellst du eine Erinnerung ein.'],done:'Erledigt',one:'1 Aufgabe',many:' Aufgaben',edit:'Aufgabe bearbeiten',ask:w=>`Kleine Erinnerung: Denkst du ${w} an die To-Do-Liste von ${n}?`,push:'auf der To-Do-Liste von '+n});
 const PAGES=[{id:'einkauf',tab:'Einkauf',h:'Einkauf',pdf:'Einkaufsliste',file:'Einkaufsliste',title:'Einkaufsliste',ph:'z. B. 2 l Milch, Brot',note:'Bemerkung (optional): Marke, Laden …',empty:['Nichts einzukaufen','Oben eintippen oder einen Vorschlag antippen. Mehrere Artikel mit Komma trennen.'],done:'Im Korb',one:'1 Artikel',many:' Artikel',edit:'Artikel bearbeiten',ask:w=>`Kleine Erinnerung: Kannst du ${w} einkaufen gehen?`,push:'auf der Einkaufsliste'},todo('diego','Diego'),todo('laura','Laura')];
 const pageById=id=>PAGES.find(p=>p.id===id);
 let page=PAGES[0];
@@ -252,7 +254,7 @@ async function pull(){
 const setHash=()=>history.replaceState(null,'','#liste='+listKey+(page.todo?'&seite='+page.id:''));
 function goPage(id){
   const p=pageById(id)||PAGES[0];
-  if(p!==page){page=p;mem('einkauf-seite',p.id);$('note').value='';openRem(false);pushMsg='';scrollTo(0,0)}
+  if(p!==page){page=p;mem('einkauf-seite',p.id);$('note').value=$('due').value='';openRem(false);pushMsg='';scrollTo(0,0)}
   if(listKey)setHash();drawPage();render();drawPush();
 }
 function goRemote(fresh){
@@ -368,13 +370,20 @@ $('pushOn').onclick=async()=>{
 function drawPage(){
   $('h').textContent=page.h;$('add').placeholder=page.ph;$('add').ariaLabel=page.todo?'Aufgabe hinzufügen':'Artikel hinzufügen';
   $('note').placeholder=page.note;$('emT').textContent=page.empty[0];$('emP').textContent=page.empty[1];$('doneT').textContent=page.done;
+  $('dueRow').hidden=!page.todo;if(!page.todo)$('due').value='';
   $('bell').hidden=!page.todo||srv<2;if($('bell').hidden)openRem(false);
 }
-function openRem(on){$('remRow').hidden=!on;$('bell').ariaExpanded=on;$('rDate').value=on?dayStr(new Date(Date.now()+864e5)):'';$('rTime').value='09:00'}
+// Vorschlag für die Erinnerung: am Tag der Aufgabe, sonst morgen
+const remDay=()=>{const d=$('due').value;return d&&stamp(d,'09:00')>Date.now()?d:dayStr(new Date(Date.now()+864e5))};
+$('due').onchange=()=>{if(!$('remRow').hidden)$('rDate').value=remDay()};
+function openRem(on){$('remRow').hidden=!on;$('bell').ariaExpanded=on;$('rDate').value=on?remDay():'';$('rTime').value='09:00'}
 const two=n=>String(n).padStart(2,'0'),dayStr=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
 const stamp=(d,t)=>new Date(d+'T'+(t||'09:00')).getTime();
-const atText=at=>{const d=new Date(at),n=new Date(),day=dayStr(d),t=two(d.getHours())+':'+two(d.getMinutes());
-  return(day===dayStr(n)?'Heute':day===dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1))?'Morgen':d.toLocaleDateString('de-CH',{weekday:'short',day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()&&{year:'numeric'})}))+', '+t};
+// fix: immer mit Datum statt «Heute», für Nachrichten und PDF
+const dayText=(day,fix)=>{const d=new Date(day+'T12:00'),n=new Date();
+  return!fix&&day===dayStr(n)?'Heute':!fix&&day===dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1))?'Morgen':d.toLocaleDateString('de-CH',{weekday:'short',day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()&&{year:'numeric'})})};
+const atText=(at,fix)=>{const d=new Date(at);return dayText(dayStr(d),fix)+', '+two(d.getHours())+':'+two(d.getMinutes())};
+const dates=x=>[x.d&&'Erledigen am '+dayText(x.d,true),x.at&&'Erinnerung '+atText(x.at,true)].filter(Boolean);
 $('bell').onclick=()=>{openRem($('remRow').hidden);if(!$('remRow').hidden)$('rDate').focus()};
 const linkTo=kind=>listKey?location.href.split('#')[0]+'#'+kind+'='+listKey+(page.todo?'&seite='+page.id:''):kind==='liste'?CFG.link||'':'';
 let pdfUrl;
@@ -447,23 +456,25 @@ function addText(t){
 }
 function addTodo(t){
   const parts=t.split('\n').map(x=>x.trim().slice(0,160)).filter(Boolean),note=$('note').value.trim().slice(0,100);if(!parts.length)return false;
-  let at=0;
+  let at=0;const d=$('due').value;
   if(!$('remRow').hidden){
     at=stamp($('rDate').value,$('rTime').value);
     if(!at){toast('Bitte ein Datum für die Erinnerung wählen.');return false}
     if(at<=Date.now()){toast('Dieser Zeitpunkt ist schon vorbei.');return false}
   }
-  parts.forEach((n,i)=>{const id=uid();if(remote&&srv>1)news.push(id);write('items',id,{p:page.id,name:n[0].toUpperCase()+n.slice(1),note,done:false,t:Date.now()+i,...(at&&{at})})});
-  if(at)remToast(at);$('note').value='';openRem(false);return true;
+  parts.forEach((n,i)=>{const id=uid();if(remote&&srv>1)news.push(id);write('items',id,{p:page.id,name:n[0].toUpperCase()+n.slice(1),note,done:false,t:Date.now()+i,...(d&&{d}),...(at&&{at})})});
+  if(at)remToast(at);$('note').value=$('due').value='';openRem(false);return true;
 }
 const remToast=at=>toast('Erinnerung: '+atText(at)+(granted()&&wants().includes(page.id)?'':'. Auf diesem Gerät sind Mitteilungen für '+page.tab+' noch aus.'));
 const all=()=>[...D.items].map(([id,x])=>({id,...x})).filter(x=>(pageById(x.p)?x.p:'einkauf')===page.id).sort((a,b)=>a.t-b.t);
-const TIME=['Überfällig','Heute','Demnächst','Ohne Erinnerung'];
-const when4=x=>!x.at?3:x.at<=Date.now()?0:dayStr(new Date(x.at))===dayStr(new Date())?1:2;
+const TIME=['Überfällig','Heute','Morgen','Demnächst','Ohne Datum'];
+// Tag der Aufgabe, ohne eigenes Datum zählt der Tag der Erinnerung
+const dayOf=x=>x.d||(x.at?dayStr(new Date(x.at)):'');
+const groupOf=x=>{const d=dayOf(x),n=new Date(),t=dayStr(n);return!d?4:d<t?0:d===t?1:d===dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1))?2:3};
 const grouped=()=>{const o=all().filter(x=>!x.done);
-  if(page.todo)return TIME.map((c,i)=>[c,o.filter(x=>when4(x)===i).sort((a,b)=>(a.at||0)-(b.at||0))]).filter(g=>g[1].length);
+  if(page.todo)return TIME.map((c,i)=>[c,o.filter(x=>groupOf(x)===i).sort((a,b)=>dayOf(a).localeCompare(dayOf(b))||(a.at||1/0)-(b.at||1/0)||a.t-b.t)]).filter(g=>g[1].length);
   return NAMES.map(c=>[c,o.filter(x=>(NAMES.includes(x.cat)?x.cat:'Sonstiges')===c)]).filter(g=>g[1].length)};
-const li=x=>`<li class="${x.done?'done':''}"><button class="tick" id="t-${esc(x.id)}" data-tick="${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.name)} abhaken"><i><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></i></button><button class="item" id="i-${esc(x.id)}" data-edit="${esc(x.id)}"><b>${esc(x.name)}${x.note?`<small>${esc(x.note)}</small>`:''}${x.at?`<small class="at${!x.done&&x.at<=Date.now()?' late':''}">${esc(atText(x.at))}</small>`:''}</b><span>${esc(x.qty)}</span></button></li>`;
+const li=x=>`<li class="${x.done?'done':''}"><button class="tick" id="t-${esc(x.id)}" data-tick="${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.name)} abhaken"><i><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></i></button><button class="item" id="i-${esc(x.id)}" data-edit="${esc(x.id)}"><b>${esc(x.name)}${x.note?`<small>${esc(x.note)}</small>`:''}${x.d&&(x.done||groupOf(x)%3===0)?`<small class="at${groupOf(x)===0?' late':''}">${esc(dayText(x.d))}</small>`:''}${x.at?`<small${x.d?'':` class="at${groupOf(x)===0?' late':''}"`}>Erinnerung: ${esc(atText(x.at))}</small>`:''}</b><span>${esc(x.qty)}</span></button></li>`;
 const last={};
 function put(id,html){
   if(last[id]===html)return;last[id]=html;
@@ -499,7 +510,7 @@ $('list').onclick=e=>{
   if((t||d)&&!ready)return toast('Gerade keine Verbindung.');
   if(t){const x=D.items.get(t.dataset.tick);if(x)write('items',t.dataset.tick,{...x,done:!x.done})}
   if(d){const x=D.items.get(editing=d.dataset.edit);if(!x)return;$('eName').value=x.name;$('eQty').value=x.qty||'';$('eNote').value=x.note||'';$('eCat').value=NAMES.includes(x.cat)?x.cat:'Sonstiges';
-    $('eT').textContent=page.edit;$('eQtyL').hidden=$('eCatL').hidden=!!page.todo;$('eRem').hidden=!page.todo||srv<2;$('eErr').hidden=true;$('eDate').value=x.at?dayStr(new Date(x.at)):'';$('eTime').value=x.at?two(new Date(x.at).getHours())+':'+two(new Date(x.at).getMinutes()):'';$('edit').showModal()}
+    $('eT').textContent=page.edit;$('eQtyL').hidden=$('eCatL').hidden=!!page.todo;$('eDueBox').hidden=!page.todo;$('eDue').value=x.d||'';$('eRem').hidden=!page.todo||srv<2;$('eErr').hidden=true;$('eDate').value=x.at?dayStr(new Date(x.at)):'';$('eTime').value=x.at?two(new Date(x.at).getHours())+':'+two(new Date(x.at).getMinutes()):'';$('edit').showModal()}
 };
 $('sug').onclick=e=>{const b=e.target.closest('[data-add]');if(b)addText(b.dataset.add)};
 $('eCat').innerHTML=NAMES.map(n=>`<option>${esc(n)}</option>`).join('');
@@ -511,9 +522,10 @@ $('eForm').onsubmit=e=>{e.preventDefault();const x=D.items.get(editing),name=$('
       const bad=$('eTime').value&&!$('eDate').value?'Bitte auch ein Datum wählen.':at&&at!==x.at&&at<=Date.now()?'Dieser Zeitpunkt ist schon vorbei.':'';
       $('eErr').textContent=bad;$('eErr').hidden=!bad;if(bad)return;
     }
-    const y={...x,name,note:$('eNote').value.trim()};delete y.at;if(at)y.at=at;write('items',editing,y);$('edit').close();if(at&&at!==x.at)remToast(at);return;
+    const y={...x,name,note:$('eNote').value.trim()};delete y.at;delete y.d;if(at)y.at=at;if($('eDue').value)y.d=$('eDue').value;write('items',editing,y);$('edit').close();if(at&&at!==x.at)remToast(at);return;
   }
   if(x){const cat=$('eCat').value;write('items',editing,{...x,name,qty:$('eQty').value.trim(),note:$('eNote').value.trim(),cat});if(cat!==x.cat||name!==x.name)learn(name,cat,0)}$('edit').close()};
+$('eNoDue').onclick=()=>{$('eDue').value=''};
 $('eNoRem').onclick=()=>{$('eDate').value=$('eTime').value='';$('eErr').hidden=true};
 const remove=list=>{list.forEach(([id])=>write('items',id,null));toast(list.length===1?list[0][1].name+' entfernt':list.length+page.many+' entfernt',()=>list.forEach(([id,x])=>write('items',id,x)))};
 $('eDel').onclick=()=>{const x=D.items.get(editing);$('edit').close();if(x)remove([[editing,x]])};
@@ -524,7 +536,7 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 /* ---------- Senden ---------- */
 const WHEN=['heute','heute Abend','morgen','am Wochenende'];
 let linkKind='liste',mode='list',when=WHEN[0],to='',adding=false,touched=false,downloads=null;
-const listText=()=>grouped().map(([c,x])=>`*${c}*\n`+x.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}${i.note?', '+i.note:''}${i.at?', '+atText(i.at):''}`).join('\n')).join('\n\n');
+const listText=()=>grouped().map(([c,x])=>`*${c}*\n`+x.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}${i.note?', '+i.note:''}${dates(i).map(d=>', '+d).join('')}`).join('\n')).join('\n\n');
 function message(){
   const l=listText(),u=linkKind&&linkTo(linkKind);
   if(mode==='list')return l?page.title+'\n\n'+l:'Die '+page.title+' ist gerade leer.';
@@ -583,7 +595,7 @@ function makePdf(){
     room(20);d.setFont('helvetica','bold').setFontSize(11).setTextColor(102,100,90).text(cl(c),18,y);y+=8;
     for(const i of x){
       d.setFontSize(14).setFont('helvetica','normal');
-      const l=d.splitTextToSize(cl(i.name)||'Eintrag',page.todo?160:115),sub=[i.note,i.at&&atText(i.at)].filter(Boolean).join(' - '),nt=sub?(d.setFontSize(10),d.splitTextToSize(cl(sub),135)):[],h=l.length*6+4+nt.length*4.5;d.setFontSize(14);room(h);
+      const l=d.splitTextToSize(cl(i.name)||'Eintrag',page.todo?160:115),sub=[i.note,...dates(i)].filter(Boolean).join(' - '),nt=sub?(d.setFontSize(10),d.splitTextToSize(cl(sub),135)):[],h=l.length*6+4+nt.length*4.5;d.setFontSize(14);room(h);
       d.setDrawColor(23,22,15).setLineWidth(.4).roundedRect(18,y-4.3,5,5,1,1);
       d.setTextColor(23,22,15).text(l,28,y);
       d.setTextColor(102,100,90).text(cl(i.qty||''),192,y,{align:'right'});
