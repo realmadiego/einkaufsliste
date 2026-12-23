@@ -57,12 +57,12 @@ section{break-inside:avoid;padding-top:20px}
 h2{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 2px}
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
-.tick{flex:none;width:44px;min-height:54px;display:grid;place-items:center start;padding:0}
+.tick{flex:none;width:44px;min-height:48px;display:grid;place-items:center start;padding:0}
 .tick i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
 .tick svg{width:14px;opacity:0;stroke:var(--on);fill:none;stroke-width:3.5}
 .done .tick i{background:var(--brand);border-color:var(--brand)}.done .tick svg{opacity:1}
-.item{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:8px 0;font-size:18px}
-.item b{font-weight:600;overflow-wrap:anywhere}.item small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:var(--mute)}.item small.at{color:var(--ink);font-weight:600}.item small.at.late{color:var(--bad)}.done small.at{color:var(--mute);font-weight:400}.item span{color:var(--mute);font-size:16px;text-align:right}
+.item{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:6px 0;font-size:17px}
+.item b{font-weight:600;overflow-wrap:anywhere}.item small{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--mute)}.item small.at{color:var(--ink);font-weight:600}.item small.at.late{color:var(--bad)}.done small.at{color:var(--mute);font-weight:400}.item span{color:var(--mute);font-size:16px;text-align:right}
 .done b{font-weight:400;color:var(--mute);text-decoration:line-through}
 #doneBox{margin-top:32px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -79,6 +79,14 @@ dialog::backdrop{background:#0009}
 .x{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.x svg{width:16px;stroke:currentColor;stroke-width:3;fill:none}
 label{display:grid;gap:6px;font-weight:600}
 .box input:not([type=checkbox]),select,textarea{width:100%;min-height:50px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);padding:10px 14px;font-weight:400}
+/* Bearbeiten: kompakt, damit auf dem Handy alles ohne Scrollen Platz hat. 16px Schrift, sonst zoomt das iPhone hinein */
+#eForm{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));gap:10px}#eForm h2{font-size:20px}#eForm label{gap:3px;font-size:14px;color:var(--mute)}
+#eForm input,#eForm select{min-height:0;height:42px;padding:0 12px;border-color:var(--line);border-radius:10px;font-size:16px;color:var(--ink)}#eForm .main{min-height:46px;font-size:16px;margin-top:4px}
+#eForm .qc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px}
+#eForm .dt{display:flex;gap:8px;margin-top:3px}#eForm .dt input{flex:3 1 0}#eForm .dt input[type=time]{flex-grow:2}
+.clr{flex:none;width:42px;height:42px;display:grid;place-items:center;color:var(--mute)}.clr svg{width:13px;stroke:currentColor;stroke-width:2.5;fill:none}
+/* iPhone gibt Datumsfeldern sonst eine eigene Breite */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 textarea{resize:vertical;min-height:150px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--ink)}
@@ -124,11 +132,10 @@ textarea{resize:vertical;min-height:150px}
 <dialog id="edit" aria-labelledby="eT"><form class="box" id="eForm">
   <div class="row"><h2 id="eT">Artikel bearbeiten</h2><button type="button" class="x" data-close aria-label="Schliessen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
   <label>Name<input id="eName" required maxlength="160" autocomplete="off"></label>
-  <label id="eQtyL">Menge<input id="eQty" maxlength="30" placeholder="z. B. 500 g" autocomplete="off"></label>
   <label>Bemerkung (optional)<input id="eNote" maxlength="100" autocomplete="off"></label>
-  <label id="eCatL">Abteilung<select id="eCat"></select></label>
-  <div id="eDueBox"><div class="row"><label for="eDue">Erledigen am</label><button type="button" class="text" id="eNoDue">Entfernen</button></div><input type="date" id="eDue"></div>
-  <div id="eRem"><div class="row"><b>Erinnerung</b><button type="button" class="text" id="eNoRem">Entfernen</button></div><div class="two"><input type="date" id="eDate" aria-label="Datum der Erinnerung"><input type="time" id="eTime" aria-label="Uhrzeit der Erinnerung"></div><p class="err" id="eErr" role="alert" hidden></p></div>
+  <div class="qc" id="eShop"><label>Menge<input id="eQty" maxlength="30" placeholder="500 g" autocomplete="off"></label><label>Abteilung<select id="eCat"></select></label></div>
+  <div id="eDueBox"><label for="eDue">Erledigen am</label><div class="dt"><input type="date" id="eDue"><button type="button" class="clr" id="eNoDue" aria-label="Datum entfernen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div></div>
+  <div id="eRem"><label for="eDate">Erinnerung</label><div class="dt"><input type="date" id="eDate" aria-label="Datum der Erinnerung"><input type="time" id="eTime" aria-label="Uhrzeit der Erinnerung"><button type="button" class="clr" id="eNoRem" aria-label="Erinnerung entfernen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div><p class="err" id="eErr" role="alert" hidden></p></div>
   <div class="two"><button type="button" class="main sec" id="eDel">Löschen</button><button class="main">Speichern</button></div>
 </form></dialog>
 
@@ -510,7 +517,7 @@ $('list').onclick=e=>{
   if((t||d)&&!ready)return toast('Gerade keine Verbindung.');
   if(t){const x=D.items.get(t.dataset.tick);if(x)write('items',t.dataset.tick,{...x,done:!x.done})}
   if(d){const x=D.items.get(editing=d.dataset.edit);if(!x)return;$('eName').value=x.name;$('eQty').value=x.qty||'';$('eNote').value=x.note||'';$('eCat').value=NAMES.includes(x.cat)?x.cat:'Sonstiges';
-    $('eT').textContent=page.edit;$('eQtyL').hidden=$('eCatL').hidden=!!page.todo;$('eDueBox').hidden=!page.todo;$('eDue').value=x.d||'';$('eRem').hidden=!page.todo||srv<2;$('eErr').hidden=true;$('eDate').value=x.at?dayStr(new Date(x.at)):'';$('eTime').value=x.at?two(new Date(x.at).getHours())+':'+two(new Date(x.at).getMinutes()):'';$('edit').showModal()}
+    $('eT').textContent=page.edit;$('eShop').hidden=!!page.todo;$('eDueBox').hidden=!page.todo;$('eDue').value=x.d||'';$('eRem').hidden=!page.todo||srv<2;$('eErr').hidden=true;$('eDate').value=x.at?dayStr(new Date(x.at)):'';$('eTime').value=x.at?two(new Date(x.at).getHours())+':'+two(new Date(x.at).getMinutes()):'';$('edit').showModal()}
 };
 $('sug').onclick=e=>{const b=e.target.closest('[data-add]');if(b)addText(b.dataset.add)};
 $('eCat').innerHTML=NAMES.map(n=>`<option>${esc(n)}</option>`).join('');
