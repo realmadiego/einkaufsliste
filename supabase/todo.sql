@@ -1,4 +1,4 @@
--- To-do-Seiten: einmal im SQL-Editor ausführen, nach schema.sql und push.sql (mehrfach ausführen schadet nicht).
+-- To-Do-Seiten: einmal im SQL-Editor ausführen, nach schema.sql und push.sql (mehrfach ausführen schadet nicht).
 -- Bringt Mitteilungen pro Seite und Erinnerungen zu einem bestimmten Zeitpunkt.
 create extension if not exists pg_cron with schema pg_catalog;
 create extension if not exists pg_net with schema extensions;

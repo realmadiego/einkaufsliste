@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DiLa</title>
-<meta name="claude:search" content="DiLa, die gemeinsame App von Diego und Laura mit Einkaufsliste und je einer To-do-Liste, umschaltbar über ein Menü. Einträge abhaken, Aufgaben mit Datum und Uhrzeit für eine Erinnerung versehen, Listen per WhatsApp, SMS oder PDF teilen, Mitteilungen pro Seite ein- und ausschalten. Mintgrüner Kopf mit zwei schlafenden Katzen. Shopping list, to-do list, Einkaufszettel.">
+<meta name="claude:search" content="DiLa, die gemeinsame App von Diego und Laura mit Einkaufsliste und je einer To-Do-Liste, umschaltbar über ein Menü. Einträge abhaken, Aufgaben mit Datum und Uhrzeit für eine Erinnerung versehen, Listen per WhatsApp, SMS oder PDF teilen, Mitteilungen pro Seite ein- und ausschalten. Mintgrüner Kopf mit zwei schlafenden Katzen. Shopping list, to-do list, Einkaufszettel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="icon.png?v=af6379d0">
 <link rel="apple-touch-icon" href="icon.png?v=af6379d0">
@@ -185,7 +185,7 @@ const KEYS=CATS.flatMap(([c,k])=>k.split(' ').filter(Boolean).map(w=>[w,c])).sor
 const START=['Milch','Brot','Eier','Butter','Käse','Tomaten','Bananen','Pasta','Kaffee','Joghurt'];
 const NAMES=CATS.map(c=>c[0]);
 // Seiten der App. Einträge ohne p gehören zum Einkauf.
-const todo=(id,n)=>({id,tab:n,h:'To-do '+n,pdf:'To-do-Liste '+n,file:'To-do-'+n,title:'To-do-Liste '+n,todo:true,ph:'Was ist zu tun?',note:'Bemerkung (optional)',empty:['Alles erledigt','Oben eintippen, was ansteht. Mit der Glocke stellst du eine Erinnerung ein.'],done:'Erledigt',one:'1 Aufgabe',many:' Aufgaben',edit:'Aufgabe bearbeiten',ask:w=>`Kleine Erinnerung: Denkst du ${w} an die To-do-Liste von ${n}?`,push:'auf der To-do-Liste von '+n});
+const todo=(id,n)=>({id,tab:n,h:'To-Do '+n,pdf:'To-Do-Liste '+n,file:'To-Do-'+n,title:'To-Do-Liste '+n,todo:true,ph:'Was ist zu tun?',note:'Bemerkung (optional)',empty:['Alles erledigt','Oben eintippen, was ansteht. Mit der Glocke stellst du eine Erinnerung ein.'],done:'Erledigt',one:'1 Aufgabe',many:' Aufgaben',edit:'Aufgabe bearbeiten',ask:w=>`Kleine Erinnerung: Denkst du ${w} an die To-Do-Liste von ${n}?`,push:'auf der To-Do-Liste von '+n});
 const PAGES=[{id:'einkauf',tab:'Einkauf',h:'Einkauf',pdf:'Einkaufsliste',file:'Einkaufsliste',title:'Einkaufsliste',ph:'z. B. 2 l Milch, Brot',note:'Bemerkung (optional): Marke, Laden …',empty:['Nichts einzukaufen','Oben eintippen oder einen Vorschlag antippen. Mehrere Artikel mit Komma trennen.'],done:'Im Korb',one:'1 Artikel',many:' Artikel',edit:'Artikel bearbeiten',ask:w=>`Kleine Erinnerung: Kannst du ${w} einkaufen gehen?`,push:'auf der Einkaufsliste'},todo('diego','Diego'),todo('laura','Laura')];
 const pageById=id=>PAGES.find(p=>p.id===id);
 let page=PAGES[0];

@@ -1,6 +1,6 @@
 # DiLa
 
-Gemeinsame App von Diego und Laura: Einkaufsliste und je eine To-do-Liste, Versand per WhatsApp oder SMS, PDF, Mitteilungen.
+Gemeinsame App von Diego und Laura: Einkaufsliste und je eine To-Do-Liste, Versand per WhatsApp oder SMS, PDF, Mitteilungen.
 
 - `index.html`: die ganze App
 - `config.js`: Supabase-URL und öffentlicher Schlüssel
@@ -21,4 +21,4 @@ Die App zeigt den Schalter erst, wenn die Funktion antwortet.
 1. `supabase/todo.sql` im SQL-Editor ausführen. Das richtet auch den Zeitplan ein, der jede Minute nach fälligen Erinnerungen schaut. Bei einem anderen Supabase-Projekt die Adresse in der Datei anpassen.
 2. Den Code der Edge Function `einkauf-push` durch den aktuellen Inhalt ersetzen, «Verify JWT» bleibt aus.
 
-Bis dahin funktionieren die To-do-Seiten ohne Glocke und ohne Mitteilungen.
+Bis dahin funktionieren die To-Do-Seiten ohne Glocke und ohne Mitteilungen.

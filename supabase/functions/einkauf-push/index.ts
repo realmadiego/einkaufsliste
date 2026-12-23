@@ -68,10 +68,10 @@ function clean(s: any): Sub | null {
 // Seiten der App: Titel für Neuigkeiten und Erinnerungen
 const PAGES: Record<string, [string, string]> = {
   einkauf: ["Neu auf der Einkaufsliste", "Erinnerung: Einkauf"],
-  diego: ["Neu auf Diegos To-do-Liste", "Erinnerung für Diego"],
-  laura: ["Neu auf Lauras To-do-Liste", "Erinnerung für Laura"],
+  diego: ["Neu auf Diegos To-Do-Liste", "Erinnerung für Diego"],
+  laura: ["Neu auf Lauras To-Do-Liste", "Erinnerung für Laura"],
 };
-const HELLO: Record<string, string> = { einkauf: "der Einkaufsliste", diego: "Diegos To-do-Liste", laura: "Lauras To-do-Liste" };
+const HELLO: Record<string, string> = { einkauf: "der Einkaufsliste", diego: "Diegos To-Do-Liste", laura: "Lauras To-Do-Liste" };
 const pageOf = (p: unknown) => typeof p === "string" && p in PAGES ? p : "einkauf";
 
 async function push(sub: Sub, title: string, body: string, page = "einkauf") {

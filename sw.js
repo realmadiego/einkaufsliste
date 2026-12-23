@@ -18,9 +18,11 @@ addEventListener('fetch', e => {
     return Promise.race([net.then(x => x.ok ? x : old, () => old), new Promise(f => setTimeout(() => f(old), 3000))]);
   })());
 });
+// Schreibweise auch dann richtig, wenn auf dem Server noch der ältere Text liegt
+const todo = s => s?.replace(/To-do-Liste/g, 'To-Do-Liste');
 addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(registration.showNotification(d.title || 'DiLa', { body: d.body || 'Es gibt etwas Neues.', icon: 'icon.png', lang: 'de', data: { page: d.page } }));
+  e.waitUntil(registration.showNotification(todo(d.title) || 'DiLa', { body: todo(d.body) || 'Es gibt etwas Neues.', icon: 'icon.png', lang: 'de', data: { page: d.page } }));
 });
 addEventListener('notificationclick', e => {
   e.notification.close();
