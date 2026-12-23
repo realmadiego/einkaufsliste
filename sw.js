@@ -8,7 +8,8 @@ addEventListener('fetch', e => {
   const font = /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (!font && u.origin !== location.origin) return;
   const key = font ? r.url : u.origin + u.pathname;
-  const net = fetch(r).then(async x => { if (x.ok || x.type === 'opaque') { const y = x.clone(); await caches.open(CACHE).then(c => c.put(key, y)).catch(() => {}); } return x; });
+  // Seite immer beim Server prüfen, sonst bleibt sie bis zu 10 Minuten alt
+  const net = fetch(r.mode === 'navigate' ? new Request(r.url, { cache: 'no-cache' }) : r).then(async x => { if (x.ok || x.type === 'opaque') { const y = x.clone(); await caches.open(CACHE).then(c => c.put(key, y)).catch(() => {}); } return x; });
   // Erst Netz, nach 3 Sekunden oder bei Fehler die gespeicherte Version. Schriften kommen direkt aus dem Speicher.
   e.waitUntil(net.catch(() => {}));
   e.respondWith((async () => {

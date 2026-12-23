@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>DiLa</title>
 <meta name="claude:search" content="DiLa, die gemeinsame App von Diego und Laura mit Einkaufsliste und je einer To-Do-Liste, umschaltbar über ein Menü. Einträge abhaken, Aufgaben mit Datum und Uhrzeit für eine Erinnerung versehen, Listen per WhatsApp, SMS oder PDF teilen, Mitteilungen pro Seite ein- und ausschalten. Mintgrüner Kopf mit zwei schlafenden Katzen. Shopping list, to-do list, Einkaufszettel.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon.png?v=af6379d0">
 <link rel="apple-touch-icon" href="icon.png?v=af6379d0">
 <meta name="referrer" content="no-referrer">
@@ -17,13 +17,17 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+html,body{margin:0;overflow:hidden}
+/* Kein position:fixed für die Leiste: das iPhone lässt sie sonst nach dem Schliessen der Tastatur in der Luft stehen. Nur #page scrollt */
+body{height:100vh;height:100dvh;display:flex;flex-direction:column}
+#sb{flex:none;height:env(safe-area-inset-top,0px);background:var(--brand)}
+#page{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding-bottom:28px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a,summary{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.in{max-width:940px;margin:auto;padding-inline:max(16px,4vw)}
+.in{max-width:940px;margin:auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
 header{background:var(--brand);color:var(--on);padding-top:28px}
 #cats{display:block;width:172px;margin:10px 0 0 auto}
 .body{transform-box:fill-box;transform-origin:bottom;animation:br 4s ease-in-out infinite}.z path{animation:zz 4s ease-in-out infinite}.z path+path{animation-delay:.6s}
@@ -68,7 +72,7 @@ li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .text{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0 2px}
 #empty{padding:44px 0 8px;max-width:30em}#empty h2{font-size:26px;line-height:1.15;font-weight:800;color:var(--ink);margin-bottom:8px}#empty p{margin:0;color:var(--mute)}
-#bar{position:fixed;inset:auto 0 0;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+#bar{flex:none;position:relative;z-index:1;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 .main{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none;text-align:center;padding:8px 14px}
 .sec{background:var(--soft);color:var(--ink)}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:auto}
@@ -101,7 +105,6 @@ textarea{resize:vertical;min-height:150px}
 #toast:not(:popover-open){display:none}
 /* Handy (iPhone 13 bis 15 Pro): alles kompakter. Felder behalten 16px Schrift, sonst zoomt das iPhone hinein */
 @media(max-width:480px){
-body{padding-bottom:84px}
 header{padding-top:14px}.top{gap:12px}#logo{width:52px;height:52px;border-radius:14px}
 h1,#count{font-size:27px}#us{font-size:15px;margin:0}#state{font-size:13px;margin:1px 0 0}
 #menu{margin-top:12px;padding:3px;border-radius:12px}#menu a{min-height:36px;border-radius:9px;font-size:15px}
@@ -123,6 +126,8 @@ label{gap:4px;font-size:15px}.check{min-height:38px}#newC{gap:9px;padding:12px}.
 </style>
 </head>
 <body>
+<div id="sb"></div>
+<div id="page">
 <header><div class="in">
   <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="72" height="72"><div class="ttl"><p id="us">DiLa</p><h1 id="h">Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offen"></div></div>
   <nav id="menu" aria-label="Seiten"></nav>
@@ -152,6 +157,7 @@ label{gap:4px;font-size:15px}.check{min-height:38px}#newC{gap:9px;padding:12px}.
   </div>
   <div id="conn" hidden><button class="text" id="openJoin">Geräte verbinden</button></div>
 </main>
+</div>
 <div id="bar"><div class="in"><button class="main" id="openSend">Liste oder Erinnerung senden</button></div></div>
 
 <dialog id="edit" aria-labelledby="eT"><form class="box" id="eForm">
@@ -286,7 +292,7 @@ async function pull(){
 const setHash=()=>history.replaceState(null,'','#liste='+listKey+(page.todo?'&seite='+page.id:''));
 function goPage(id){
   const p=pageById(id)||PAGES[0];
-  if(p!==page){page=p;mem('einkauf-seite',p.id);$('note').value=$('due').value='';openRem(false);pushMsg='';scrollTo(0,0)}
+  if(p!==page){page=p;mem('einkauf-seite',p.id);$('note').value=$('due').value='';openRem(false);pushMsg='';$('page').scrollTop=0}
   if(listKey)setHash();drawPage();render();drawPush();
 }
 function goRemote(fresh){
@@ -304,6 +310,7 @@ function goRemote(fresh){
   try{const o=JSON.parse(localStorage.getItem('einkauf-r-'+k));if(o){D.items=new Map(o.items);D.history=new Map(o.history);o.out.forEach(x=>out.set(...x));news=o.news||[];ready=true}}catch{}
   $('conn').hidden=false;render();appShell();
   const first=pull();setInterval(pull,4000);
+  document.addEventListener('visibilitychange',update);setInterval(update,6e5);
   addEventListener('online',pull);document.addEventListener('visibilitychange',pull);
   addEventListener('hashchange',()=>{const n=fromHash(),q=location.hash.match(/^#seite=([a-z]+)$/);if(q)return goPage(q[1]);if(!n)return;if(n[2]!==listKey)return location.reload();goPage(n[3]||'einkauf');if(n[1]==='pdf')showPdf()});
   navigator.serviceWorker?.addEventListener('message',e=>{if(pageById(e.data?.page))goPage(e.data.page)});
@@ -316,6 +323,18 @@ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platf
 const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let device=mem('einkauf-geraet');
 if(!device){device=[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,'0')).join('');mem('einkauf-geraet',device)}
+// Neue Version laden, sobald die App wieder in den Vordergrund kommt und gerade niemand etwas eingibt
+async function update(){
+  if(document.hidden)return;
+  try{
+    const h=(await fetch(location.pathname,{method:'HEAD',cache:'no-cache'})).headers.get('last-modified'),t=Date.parse(h);
+    if(!(t>new Date(document.lastModified).getTime()+1500)||sessionStorage.getItem('dila-neu')===h)return;
+    if(out.size||$('add').value||$('note').value||document.querySelector('dialog[open]'))return;
+    sessionStorage.setItem('dila-neu',h);location.reload();
+  }catch{}
+}
+// iPhone: verschobene Ansicht nach dem Schliessen der Tastatur zurücksetzen
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.matches('input,textarea,select'))scrollTo(0,0)},80));
 function askLink(){
   const own=!!listKey,n=D.items.size;
   if(!own)$('state').textContent='Noch keine Liste verbunden';
