@@ -95,6 +95,27 @@ textarea{resize:vertical;min-height:150px}
 #newC{display:grid;gap:12px;background:var(--soft);border-radius:14px;padding:14px}
 #toast{position:fixed;left:50%;bottom:104px;translate:-50% 0;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 16px;display:flex;align-items:center;gap:16px;min-height:50px;z-index:9;margin:0;border:0;inset-block-start:auto}
 #toast:not(:popover-open){display:none}
+/* Handy (iPhone 13 bis 15 Pro): alles kompakter. Felder behalten 16px Schrift, sonst zoomt das iPhone hinein */
+@media(max-width:480px){
+body{padding-bottom:84px}
+header{padding-top:14px}.top{gap:12px}#logo{width:52px;height:52px;border-radius:14px}
+h1,#count{font-size:27px}#us{font-size:15px;margin:0}#state{font-size:13px;margin:1px 0 0}
+#menu{margin-top:12px;padding:3px;border-radius:12px}#menu a{min-height:36px;border-radius:9px;font-size:15px}
+#addForm{gap:6px;margin-top:8px}#add,#note,#dueRow input,#remRow input{height:40px;border-radius:10px;padding:0 12px;font-size:16px}
+#addForm button{height:40px;border-radius:10px;padding:0 14px;font-size:15px}#addForm #bell{width:40px;height:40px}#bell svg{width:19px}
+#dueRow,#remRow{font-size:15px;gap:6px}
+#cats{width:124px;margin-top:6px}
+#sug{padding-top:12px}.chips{gap:6px}.chip{min-height:36px;padding:0 12px;border-radius:18px;font-size:15px}
+#list{padding-top:4px}section{padding-top:14px}#doneBox{margin-top:20px}h2{font-size:14px}
+.tick{width:38px;min-height:44px}.tick i{width:22px;height:22px}.tick svg{width:12px}.item{font-size:16px;padding:5px 0}.item small{font-size:13px}.item span{font-size:15px}
+#empty{padding:24px 0 4px}#empty h2{font-size:21px;margin-bottom:4px}#empty p{font-size:15px}
+#push{margin-top:20px;padding:8px 12px;font-size:14px;border-radius:12px}#push.ask{margin-top:12px}.text{min-height:40px;font-size:14px}
+#bar{padding:8px 0 max(10px,env(safe-area-inset-bottom,0px))}#toast{bottom:76px;font-size:15px;min-height:44px}
+.main,#eForm .main{min-height:42px;border-radius:11px;font-size:15px;padding:6px 12px}
+.box{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));gap:11px}.box h2{font-size:20px}.x{width:36px;height:36px}.x svg{width:13px}
+.box input:not([type=checkbox]),select,textarea{min-height:42px;padding:8px 12px;font-size:16px;border-radius:10px}textarea{min-height:104px}
+label{gap:4px;font-size:15px}.check{min-height:38px}#newC{gap:9px;padding:12px}.hint{font-size:13px}
+}
 </style>
 </head>
 <body>
