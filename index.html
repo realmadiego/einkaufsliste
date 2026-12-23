@@ -2,14 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Unsere Einkaufsliste</title>
-<meta name="claude:search" content="Gemeinsame App für zwei mit Einkaufsliste und je einer To-do-Liste, umschaltbar über ein Menü. Einträge abhaken, Aufgaben mit Datum und Uhrzeit für eine Erinnerung versehen, Listen per WhatsApp, SMS oder PDF teilen, Mitteilungen pro Seite ein- und ausschalten. Mintgrüner Kopf mit zwei schlafenden Katzen. Shopping list, to-do list, Einkaufszettel.">
+<title>DiLa</title>
+<meta name="claude:search" content="DiLa, die gemeinsame App von Diego und Laura mit Einkaufsliste und je einer To-do-Liste, umschaltbar über ein Menü. Einträge abhaken, Aufgaben mit Datum und Uhrzeit für eine Erinnerung versehen, Listen per WhatsApp, SMS oder PDF teilen, Mitteilungen pro Seite ein- und ausschalten. Mintgrüner Kopf mit zwei schlafenden Katzen. Shopping list, to-do list, Einkaufszettel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="icon.png?v=af6379d0">
 <link rel="apple-touch-icon" href="icon.png?v=af6379d0">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Einkauf">
+<meta name="apple-mobile-web-app-title" content="DiLa">
 <meta name="theme-color" content="#b8f2d0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -35,7 +35,7 @@ h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacin
 .top{align-items:center}.ttl{flex:1}#logo{flex:none;width:72px;height:72px;border-radius:19px}
 #menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:18px;padding:4px;border-radius:16px;background:#0f3a301f}
 #menu a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;color:var(--on);font-weight:600;text-decoration:none}#menu a[aria-current]{background:var(--on);color:#fff}#menu i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums}
-#state{margin:4px 0 0}#us{margin:0 0 2px;font-weight:600}
+#state{margin:4px 0 0}#us{margin:0 0 2px;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
 #count{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
 #addForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #add{flex:1;height:54px;border:0;border-radius:14px;background:#fff;color:var(--on);padding:0 16px;font-size:17px}
@@ -89,7 +89,7 @@ textarea{resize:vertical;min-height:150px}
 </head>
 <body>
 <header><div class="in">
-  <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="72" height="72"><div class="ttl"><p id="us">Diego &amp; Laura</p><h1 id="h">Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offen"></div></div>
+  <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="72" height="72"><div class="ttl"><p id="us">DiLa</p><h1 id="h">Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offen"></div></div>
   <nav id="menu" aria-label="Seiten"></nav>
   <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"><button type="button" id="bell" aria-label="Erinnerung einstellen" aria-expanded="false" aria-controls="remRow" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button><div id="remRow" hidden><span>Erinnern am</span><input type="date" id="rDate" aria-label="Datum der Erinnerung"><input type="time" id="rTime" aria-label="Uhrzeit der Erinnerung" value="09:00"></div></form>
   <svg id="cats" viewBox="0 0 236 78" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -152,10 +152,10 @@ textarea{resize:vertical;min-height:150px}
   <button type="button" class="main sec" data-close>Zur Liste</button>
 </div></dialog>
 <dialog id="join" aria-labelledby="jT"><form class="box" id="jForm">
-  <h2 id="jT">Liste verbinden</h2>
-  <p class="hint">Füge hier euren Listen-Link ein, zum Beispiel aus der WhatsApp-Nachricht.</p>
-  <label>Listen-Link<input id="jLink" autocomplete="off" placeholder="https://…#liste=…"></label>
-  <p class="err" id="jErr" role="alert" hidden>In diesem Text steckt kein Listen-Link.</p>
+  <h2 id="jT">DiLa verbinden</h2>
+  <p class="hint">Füge hier euren DiLa-Link ein, zum Beispiel aus der WhatsApp-Nachricht.</p>
+  <label>DiLa-Link<input id="jLink" autocomplete="off" placeholder="https://…#liste=…"></label>
+  <p class="err" id="jErr" role="alert" hidden>In diesem Text steckt kein DiLa-Link.</p>
   <button class="main">Verbinden</button><button type="button" class="main sec" id="jNew">Neue Liste beginnen</button>
 </form></dialog>
 <div id="toast" popover="manual" role="status"><span id="tMsg"></span><button class="text" id="undo">Rückgängig</button></div>
@@ -299,7 +299,7 @@ async function tell(){
 async function appShell(){
   // iPhone: die App hat einen eigenen Speicher, darum muss der Listen-Link in der Startadresse stehen
   const base=location.href.split('#')[0].split('?')[0],l=document.createElement('link');l.rel='manifest';
-  l.href=ios?'data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'Einkauf',short_name:'Einkauf',display:'standalone',start_url:base+'#liste='+listKey,scope:base,background_color:'#b8f2d0',theme_color:'#b8f2d0',icons:[{src:new URL('icon.png',base).href,sizes:'180x180',type:'image/png'},{src:new URL('icon-512.png',base).href,sizes:'512x512',type:'image/png'}]})):'manifest.webmanifest';
+  l.href=ios?'data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'DiLa',short_name:'DiLa',display:'standalone',start_url:base+'#liste='+listKey,scope:base,background_color:'#b8f2d0',theme_color:'#b8f2d0',icons:[{src:new URL('icon.png',base).href,sizes:'180x180',type:'image/png'},{src:new URL('icon-512.png',base).href,sizes:'512x512',type:'image/png'}]})):'manifest.webmanifest';
   document.head.append(l);
   try{swReg=await navigator.serviceWorker?.register('sw.js')}catch{}
   await getKey();if(!vapid)return;
@@ -553,7 +553,7 @@ function makePdf(){
   const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),cl=s=>String(s).replace(/[’‘]/g,"'").replace(/[^\x20-\xff]/g,'').trim();
   const day=new Date().toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   d.setFillColor(184,242,208).rect(0,0,210,42,'F');
-  d.setTextColor(23,22,15).setFont('helvetica','bold').setFontSize(28).text(page.pdf,18,23);
+  d.setTextColor(23,22,15).setFont('helvetica','bold').setFontSize(28).text(page.pdf,18,23).setFontSize(16).text('DiLa',192,23,{align:'right'});
   d.setFont('helvetica','normal').setFontSize(12).text(cl(day),18,32);
   let y=56;const room=h=>{if(y+h>282){d.addPage();y=22}};
   for(const[c,x]of grouped()){
@@ -576,7 +576,7 @@ $('pdf').onclick=async()=>{
   if(!grouped().length)return say('Die Liste ist leer, es gibt noch nichts für ein PDF.');
   try{
     if(!window.jspdf){say('PDF wird vorbereitet …');await loadPdf()}
-    const n=new Date(),name=`${page.file}-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.pdf`;
+    const n=new Date(),name=`DiLa-${page.file}-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.pdf`;
     const blob=makePdf(),file=new File([blob],name,{type:'application/pdf'});
     if(!window.claude?.use){
       if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:page.title});return say('')}

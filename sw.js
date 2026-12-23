@@ -20,7 +20,7 @@ addEventListener('fetch', e => {
 });
 addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(registration.showNotification(d.title || 'Einkaufsliste', { body: d.body || 'Es gibt etwas Neues.', icon: 'icon.png', lang: 'de', data: { page: d.page } }));
+  e.waitUntil(registration.showNotification(d.title || 'DiLa', { body: d.body || 'Es gibt etwas Neues.', icon: 'icon.png', lang: 'de', data: { page: d.page } }));
 });
 addEventListener('notificationclick', e => {
   e.notification.close();

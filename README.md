@@ -1,6 +1,6 @@
-# Einkaufsliste
+# DiLa
 
-Gemeinsame App für zwei: Einkaufsliste und je eine To-do-Liste, Versand per WhatsApp oder SMS, PDF, Mitteilungen.
+Gemeinsame App von Diego und Laura: Einkaufsliste und je eine To-do-Liste, Versand per WhatsApp oder SMS, PDF, Mitteilungen.
 
 - `index.html`: die ganze App
 - `config.js`: Supabase-URL und öffentlicher Schlüssel
