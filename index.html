@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Unsere Einkaufsliste</title>
-<meta name="claude:search" content="Gemeinsame Einkaufsliste für zwei. Artikel eintippen, sie werden nach Ladenabteilung sortiert und beim Einkaufen abgehakt. Liste oder Erinnerung per WhatsApp oder SMS verschicken, oder als PDF speichern. Schlichte weisse Seite mit mintgrünem Kopf. Shopping list, grocery list, Einkaufszettel, wie Bring.">
+<meta name="claude:search" content="Gemeinsame App für zwei mit Einkaufsliste und je einer To-do-Liste, umschaltbar über ein Menü. Einträge abhaken, Aufgaben mit Datum und Uhrzeit für eine Erinnerung versehen, Listen per WhatsApp, SMS oder PDF teilen, Mitteilungen pro Seite ein- und ausschalten. Mintgrüner Kopf mit zwei schlafenden Katzen. Shopping list, to-do list, Einkaufszettel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="icon.png?v=af6379d0">
 <link rel="apple-touch-icon" href="icon.png?v=af6379d0">
@@ -32,13 +32,17 @@ header{background:var(--brand);color:var(--on);padding-top:28px}
 header :focus-visible{outline-color:var(--on)}
 .top{display:flex;justify-content:space-between;align-items:end;gap:16px}
 h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0}
-.top{align-items:center}.ttl{flex:1}#logo{flex:none;width:84px;height:84px;border-radius:22px}
+.top{align-items:center}.ttl{flex:1}#logo{flex:none;width:72px;height:72px;border-radius:19px}
+#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:18px;padding:4px;border-radius:16px;background:#0f3a301f}
+#menu a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;color:var(--on);font-weight:600;text-decoration:none}#menu a[aria-current]{background:var(--on);color:#fff}#menu i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums}
 #state{margin:4px 0 0}#us{margin:0 0 2px;font-weight:600}
 #count{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
-#addForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#addForm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #add{flex:1;height:54px;border:0;border-radius:14px;background:#fff;color:var(--on);padding:0 16px;font-size:17px}
-#note{flex:1 0 100%;height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);padding:0 16px}#note::placeholder{color:#2f5a4c}
+#note{flex:1 1 calc(100% - 54px);height:46px;border:0;border-radius:14px;background:#fff9;color:var(--on);padding:0 16px}#note::placeholder{color:#2f5a4c}
 #add::placeholder{color:#66645a}
+#addForm #bell{flex:none;width:46px;height:46px;padding:0;background:#fff9;color:var(--on);display:grid;place-items:center}#addForm #bell[aria-expanded=true]{background:var(--on);color:#fff}#bell svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#remRow{flex:1 0 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}#remRow span{flex:1 0 100%}#remRow input{height:46px;border:0;border-radius:14px;background:#fff;color:var(--on);color-scheme:light;padding:0 12px;flex:1 1 130px}
 #addForm button{height:54px;border-radius:14px;background:var(--on);color:#fff;font-weight:600;padding:0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 #sug{padding-top:18px}
@@ -56,7 +60,7 @@ li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .tick svg{width:14px;opacity:0;stroke:var(--on);fill:none;stroke-width:3.5}
 .done .tick i{background:var(--brand);border-color:var(--brand)}.done .tick svg{opacity:1}
 .item{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:8px 0;font-size:18px}
-.item b{font-weight:600;overflow-wrap:anywhere}.item small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:var(--mute)}.item span{color:var(--mute);font-size:16px;text-align:right}
+.item b{font-weight:600;overflow-wrap:anywhere}.item small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:var(--mute)}.item small.at{color:var(--ink);font-weight:600}.item small.at.late{color:var(--bad)}.done small.at{color:var(--mute);font-weight:400}.item span{color:var(--mute);font-size:16px;text-align:right}
 .done b{font-weight:400;color:var(--mute);text-decoration:line-through}
 #doneBox{margin-top:32px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -85,8 +89,9 @@ textarea{resize:vertical;min-height:150px}
 </head>
 <body>
 <header><div class="in">
-  <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="84" height="84"><div class="ttl"><p id="us">Diego &amp; Laura</p><h1>Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offene Artikel"></div></div>
-  <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"></form>
+  <div class="top"><img id="logo" src="logo.svg?v=af6379d0" alt="" width="72" height="72"><div class="ttl"><p id="us">Diego &amp; Laura</p><h1 id="h">Einkauf</h1><p id="state" role="status">Liste wird geladen …</p></div><div id="count" aria-label="Offen"></div></div>
+  <nav id="menu" aria-label="Seiten"></nav>
+  <form id="addForm"><input id="add" aria-label="Artikel hinzufügen" placeholder="z. B. 2 l Milch, Brot" autocomplete="off" enterkeyhint="done"><button>Hinzufügen</button><input id="note" aria-label="Bemerkung (optional)" placeholder="Bemerkung (optional): Marke, Laden …" maxlength="100" autocomplete="off" enterkeyhint="done"><button type="button" id="bell" aria-label="Erinnerung einstellen" aria-expanded="false" aria-controls="remRow" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button><div id="remRow" hidden><span>Erinnern am</span><input type="date" id="rDate" aria-label="Datum der Erinnerung"><input type="time" id="rTime" aria-label="Uhrzeit der Erinnerung" value="09:00"></div></form>
   <svg id="cats" viewBox="0 0 236 78" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <g><path class="body" fill="#1d1f22" stroke="#0d0e10" d="M7 73C2 42 24 21 54 21c30 0 46 22 46 52z"/>
 <path fill="none" stroke="#0d0e10" d="M34 72c-2-14 8-24 21-24"/>
@@ -106,26 +111,27 @@ textarea{resize:vertical;min-height:150px}
   <div id="sug" class="chips" aria-label="Vorschläge"></div>
   <div id="push" hidden><p id="pushT" role="status"></p><button class="text" id="pushOn"></button><button class="text" id="pushNo">Später</button></div>
   <div id="list">
-    <div id="empty" hidden><h2>Nichts einzukaufen</h2><p>Oben eintippen oder einen Vorschlag antippen. Mehrere Artikel mit Komma trennen.</p></div>
+    <div id="empty" hidden><h2 id="emT"></h2><p id="emP"></p></div>
     <div id="groups"></div>
-    <div id="doneBox" hidden><div class="row"><h2>Im Korb</h2><button class="text" id="clear">Erledigte entfernen</button></div><ul id="done"></ul></div>
+    <div id="doneBox" hidden><div class="row"><h2 id="doneT">Im Korb</h2><button class="text" id="clear">Erledigte entfernen</button></div><ul id="done"></ul></div>
   </div>
 </main>
 <div id="bar"><div class="in"><button class="main" id="openSend">Liste oder Erinnerung senden</button></div></div>
 
 <dialog id="edit" aria-labelledby="eT"><form class="box" id="eForm">
   <div class="row"><h2 id="eT">Artikel bearbeiten</h2><button type="button" class="x" data-close aria-label="Schliessen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
-  <label>Name<input id="eName" required maxlength="80" autocomplete="off"></label>
-  <label>Menge<input id="eQty" maxlength="30" placeholder="z. B. 500 g" autocomplete="off"></label>
-  <label>Bemerkung (optional)<input id="eNote" maxlength="100" placeholder="z. B. Marke oder Laden" autocomplete="off"></label>
-  <label>Abteilung<select id="eCat"></select></label>
+  <label>Name<input id="eName" required maxlength="160" autocomplete="off"></label>
+  <label id="eQtyL">Menge<input id="eQty" maxlength="30" placeholder="z. B. 500 g" autocomplete="off"></label>
+  <label>Bemerkung (optional)<input id="eNote" maxlength="100" autocomplete="off"></label>
+  <label id="eCatL">Abteilung<select id="eCat"></select></label>
+  <div id="eRem"><div class="row"><b>Erinnerung</b><button type="button" class="text" id="eNoRem">Entfernen</button></div><div class="two"><input type="date" id="eDate" aria-label="Datum der Erinnerung"><input type="time" id="eTime" aria-label="Uhrzeit der Erinnerung"></div><p class="err" id="eErr" role="alert" hidden></p></div>
   <div class="two"><button type="button" class="main sec" id="eDel">Löschen</button><button class="main">Speichern</button></div>
 </form></dialog>
 
 <dialog id="send" aria-labelledby="sT"><div class="box">
   <div class="row"><h2 id="sT">Senden</h2><button type="button" class="x" data-close aria-label="Schliessen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
-  <div class="chips"><button class="chip" id="mList">Einkaufsliste</button><button class="chip" id="mRem">Erinnerung</button></div>
-  <div id="remOpt" hidden><div class="chips" id="when"></div><label class="check"><input type="checkbox" id="withList">Artikel in die Nachricht schreiben</label><div id="linkRow"><b>Link in der Nachricht</b><div class="chips" id="links" style="margin-top:8px"></div></div></div>
+  <div class="chips"><button class="chip" id="mList">Liste</button><button class="chip" id="mRem">Erinnerung</button></div>
+  <div id="remOpt" hidden><div class="chips" id="when"></div><label class="check"><input type="checkbox" id="withList">Einträge in die Nachricht schreiben</label><div id="linkRow"><b>Link in der Nachricht</b><div class="chips" id="links" style="margin-top:8px"></div></div></div>
   <div><div class="row"><b>An</b><button class="text" id="delC" hidden>Nummer entfernen</button></div><div class="chips" id="contacts"></div></div>
   <form id="newC" hidden>
     <label>Name<input id="cName" required maxlength="40" autocomplete="off"></label>
@@ -140,7 +146,7 @@ textarea{resize:vertical;min-height:150px}
   <p class="hint" id="pdfHint" role="status"></p>
 </div></dialog>
 <dialog id="pdfView" aria-labelledby="pT"><div class="box">
-  <div class="row"><h2 id="pT">Einkaufsliste als PDF</h2><button type="button" class="x" data-close aria-label="Schliessen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+  <div class="row"><h2 id="pT">Liste als PDF</h2><button type="button" class="x" data-close aria-label="Schliessen"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
   <p class="hint" id="pInfo" role="status">PDF wird vorbereitet …</p>
   <a class="main" id="pOpen" target="_blank" hidden>PDF öffnen</a>
   <button type="button" class="main sec" data-close>Zur Liste</button>
@@ -174,6 +180,11 @@ const CATS=[
 const KEYS=CATS.flatMap(([c,k])=>k.split(' ').filter(Boolean).map(w=>[w,c])).sort((a,b)=>b[0].length-a[0].length);
 const START=['Milch','Brot','Eier','Butter','Käse','Tomaten','Bananen','Pasta','Kaffee','Joghurt'];
 const NAMES=CATS.map(c=>c[0]);
+// Seiten der App. Einträge ohne p gehören zum Einkauf.
+const todo=(id,n)=>({id,tab:n,h:'To-do '+n,pdf:'To-do-Liste '+n,file:'To-do-'+n,title:'To-do-Liste '+n,todo:true,ph:'Was ist zu tun?',note:'Bemerkung (optional)',empty:['Alles erledigt','Oben eintippen, was ansteht. Mit der Glocke stellst du eine Erinnerung ein.'],done:'Erledigt',one:'1 Aufgabe',many:' Aufgaben',edit:'Aufgabe bearbeiten',ask:w=>`Kleine Erinnerung: Denkst du ${w} an die To-do-Liste von ${n}?`,push:'auf der To-do-Liste von '+n});
+const PAGES=[{id:'einkauf',tab:'Einkauf',h:'Einkauf',pdf:'Einkaufsliste',file:'Einkaufsliste',title:'Einkaufsliste',ph:'z. B. 2 l Milch, Brot',note:'Bemerkung (optional): Marke, Laden …',empty:['Nichts einzukaufen','Oben eintippen oder einen Vorschlag antippen. Mehrere Artikel mit Komma trennen.'],done:'Im Korb',one:'1 Artikel',many:' Artikel',edit:'Artikel bearbeiten',ask:w=>`Kleine Erinnerung: Kannst du ${w} einkaufen gehen?`,push:'auf der Einkaufsliste'},todo('diego','Diego'),todo('laura','Laura')];
+const pageById=id=>PAGES.find(p=>p.id===id);
+let page=PAGES[0];
 const slug=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
@@ -206,7 +217,7 @@ function goLocal(msg){
 
 /* ---------- Supabase: Zugriff nur mit dem geheimen Schlüssel aus dem Link ---------- */
 const out=new Map();let news=[],listKey='',ver=0,flushing=null,pulling=false;
-const fromHash=()=>location.hash.match(/^#(liste|pdf)=([a-z0-9]{32})$/);
+const fromHash=()=>location.hash.match(/^#(liste|pdf)=([a-z0-9]{32})(?:&seite=([a-z]+))?$/);
 const cache=()=>{try{localStorage.setItem('einkauf-r-'+listKey,JSON.stringify({items:[...D.items],history:[...D.history],out:[...out],news}))}catch{}};
 async function rpc(fn,body){
   const h={'content-type':'application/json',apikey:CFG.key};if(CFG.key.startsWith('ey'))h.authorization='Bearer '+CFG.key;
@@ -234,20 +245,28 @@ async function pull(){
     $('state').textContent='Immer aktuell';
   }catch(e){trouble(e)}finally{pulling=false}
 }
+const setHash=()=>history.replaceState(null,'','#liste='+listKey+(page.todo?'&seite='+page.id:''));
+function goPage(id){
+  const p=pageById(id)||PAGES[0];
+  if(p!==page){page=p;mem('einkauf-seite',p.id);$('note').value='';openRem(false);pushMsg='';scrollTo(0,0)}
+  if(listKey)setHash();drawPage();render();drawPush();
+}
 function goRemote(fresh){
-  const h=fromHash();let k=h?.[2];
+  const h=fromHash();page=pageById(h?.[3]||location.hash.match(/^#seite=([a-z]+)$/)?.[1]||(h?'einkauf':mem('einkauf-seite')))||PAGES[0];drawPage();
+  let k=h?.[2];
   try{k=k||localStorage.getItem('einkauf-key')}catch{}
   if(!k&&standalone&&!fresh)return askLink();
   if(!k)k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');
   listKey=k;try{localStorage.setItem('einkauf-key',k)}catch{}
   // Schlüssel bleibt in der Adresse, damit auch «Zum Home-Bildschirm» die richtige Liste öffnet
-  history.replaceState(null,'','#liste='+k);
+  setHash();
   D.contacts=new Map(local().contacts||[]);
   try{const o=JSON.parse(localStorage.getItem('einkauf-r-'+k));if(o){D.items=new Map(o.items);D.history=new Map(o.history);o.out.forEach(x=>out.set(...x));news=o.news||[];ready=true}}catch{}
   render();appShell();
   const first=pull();setInterval(pull,4000);
   addEventListener('online',pull);document.addEventListener('visibilitychange',pull);
-  addEventListener('hashchange',()=>{const n=fromHash();if(!n)return;if(n[2]!==listKey)location.reload();else if(n[1]==='pdf'){history.replaceState(null,'','#liste='+listKey);showPdf()}});
+  addEventListener('hashchange',()=>{const n=fromHash(),q=location.hash.match(/^#seite=([a-z]+)$/);if(q)return goPage(q[1]);if(!n)return;if(n[2]!==listKey)return location.reload();goPage(n[3]||'einkauf');if(n[1]==='pdf')showPdf()});
+  navigator.serviceWorker?.addEventListener('message',e=>{if(pageById(e.data?.page))goPage(e.data.page)});
   if(h?.[1]==='pdf')showPdf(first);
 }
 
@@ -263,12 +282,16 @@ function askLink(){
   $('jForm').onsubmit=e=>{e.preventDefault();const m=$('jLink').value.match(/(?:liste|pdf)=([a-z0-9]{32})/);$('jErr').hidden=!!m;if(m){mem('einkauf-key',m[1]);$('join').close();goRemote()}};
   $('jNew').onclick=()=>{$('join').close();goRemote(true)};
 }
-let swReg,vapid='';
+let swReg,vapid='',srv=+mem('einkauf-srv')||1,pushMsg='';
+// Seiten, für die dieses Gerät Mitteilungen will
+const wants=()=>{try{const a=JSON.parse(mem('einkauf-push-seiten'));if(Array.isArray(a))return a.filter(pageById)}catch{}return mem('einkauf-push')==='1'?['einkauf']:[]};
+const laterKey=()=>'einkauf-push-spaeter'+(page.todo?'-'+page.id:'');
+const granted=()=>canPush()&&Notification.permission==='granted';
 async function call(action,more,opt){
   const r=await fetch(CFG.url.replace(/\/$/,'')+'/functions/v1/einkauf-push',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.key},body:JSON.stringify({action,list:listKey,device,...more}),...opt});
   if(!r.ok)throw Error(action+' '+r.status);return r.json();
 }
-const getKey=async()=>{try{vapid=(await call('key')).key||''}catch(e){if(/ 40[14]$/.test(e.message))news=[]}};
+const getKey=async()=>{try{const a=await call('key');vapid=a.key||'';srv=a.v||1;mem('einkauf-srv',srv)}catch(e){if(/ 40[14]$/.test(e.message))news=[]}};
 async function tell(){
   if(!vapid)await getKey();if(!vapid||!news.length)return;const ids=news.slice(0,200);news=news.slice(200);cache();
   try{await call('news',{ids},{keepalive:true})}catch{news=[...ids,...news].slice(-200);cache()}
@@ -281,40 +304,59 @@ async function appShell(){
   try{swReg=await navigator.serviceWorker?.register('sw.js')}catch{}
   await getKey();if(!vapid)return;
   if(news.length&&!out.size)tell();
-  if(mem('einkauf-push')==='1'&&canPush()&&Notification.permission==='granted')try{await subscribe(false)}catch{}
-  drawPush();
+  if(wants().length&&granted())try{await subscribe(wants(),false)}catch{}
+  drawPage();drawPush();
 }
 const canPush=()=>!!swReg&&'PushManager'in window&&'Notification'in window;
 const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-async function subscribe(hello){
+async function subscribe(pages,hello){
   await navigator.serviceWorker.ready;let s=await swReg.pushManager.getSubscription();
   const old=s?.options?.applicationServerKey;
   if(s&&old&&String(new Uint8Array(old))!==String(bytes(vapid))){await s.unsubscribe();s=null}
   s=s||await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(vapid)});
-  const a=await call('on',{sub:s.toJSON(),hello});if(hello&&!(a.status>=200&&a.status<300))throw Error('push '+a.status);
-  mem('einkauf-push','1');
+  const a=await call('on',{sub:s.toJSON(),hello,pages,page:page.id});if(hello&&!(a.status>=200&&a.status<300))throw Error('push '+a.status);
+  mem('einkauf-push','1');mem('einkauf-push-seiten',JSON.stringify(pages));
 }
 function drawPush(msg){
-  const on=mem('einkauf-push')==='1'&&canPush()&&Notification.permission==='granted',blocked='Notification'in window&&Notification.permission==='denied',later=mem('einkauf-push-spaeter');
-  const need=!canPush();$('push').hidden=!vapid||need&&!ios;
+  if(msg!==undefined)pushMsg=msg;
+  const on=granted()&&wants().includes(page.id),blocked='Notification'in window&&Notification.permission==='denied',later=mem(laterKey());
+  const need=!canPush();$('push').hidden=!vapid||need&&!ios||page.todo&&srv<2;
   $('push').classList.toggle('ask',!on&&!later);$('pushNo').hidden=on||!!later;$('pushOn').hidden=need||blocked;
   $('pushOn').textContent=on?'Ausschalten':'Einschalten';
-  $('pushT').textContent=msg||(need?'Mitteilungen gibt es auf dem iPhone nur in der App: Leg die Seite über Teilen auf den Home-Bildschirm und öffne sie dort.':blocked?'Mitteilungen sind blockiert. Erlaube sie in den Einstellungen deines Handys für diese App.':on?'Mitteilungen sind eingeschaltet.':'Mitteilung bekommen, wenn etwas Neues auf der Liste steht?');
+  $('pushT').textContent=pushMsg||(need?'Mitteilungen gibt es auf dem iPhone nur in der App: Leg die Seite über Teilen auf den Home-Bildschirm und öffne sie dort.':blocked?'Mitteilungen sind blockiert. Erlaube sie in den Einstellungen deines Handys für diese App.':on?`Mitteilungen ${page.todo?'für '+page.tab:'für den Einkauf'} sind eingeschaltet.`:page.todo?`Mitteilungen und Erinnerungen für ${page.tab} auf diesem Gerät bekommen?`:'Mitteilung bekommen, wenn etwas Neues auf der Einkaufsliste steht?');
 }
-$('pushNo').onclick=()=>{mem('einkauf-push-spaeter','1');drawPush()};
+$('pushNo').onclick=()=>{mem(laterKey(),'1');drawPush('')};
 $('pushOn').onclick=async()=>{
-  $('pushOn').disabled=true;
+  const p=page,show=m=>{if(page===p)drawPush(m)};$('pushOn').disabled=true;
   try{
-    if(mem('einkauf-push')==='1'){mem('einkauf-push',null);mem('einkauf-push-spaeter','1');await call('off');await(await swReg.pushManager.getSubscription())?.unsubscribe();drawPush('Mitteilungen sind ausgeschaltet.')}
-    else if(await Notification.requestPermission()!=='granted')drawPush();
-    else{drawPush('Wird eingeschaltet …');await subscribe(true);drawPush()}
-  }catch{drawPush('Das hat nicht geklappt. Bitte später nochmals versuchen.')}
+    if(granted()&&wants().includes(p.id)){
+      const rest=wants().filter(x=>x!==p.id);
+      if(rest.length)await subscribe(rest,false);
+      else{await call('off');await(await swReg.pushManager.getSubscription())?.unsubscribe();mem('einkauf-push',null);mem('einkauf-push-seiten','[]')}
+      mem(laterKey(),'1');show('');
+    }
+    else if(await Notification.requestPermission()!=='granted')show('');
+    else{show('Wird eingeschaltet …');await subscribe([...new Set([...wants(),p.id])],true);show('')}
+  }catch{show('Das hat nicht geklappt. Bitte später nochmals versuchen.')}
   $('pushOn').disabled=false;
 };
-const linkTo=kind=>listKey?location.href.split('#')[0]+'#'+kind+'='+listKey:kind==='liste'?CFG.link||'':'';
+
+/* ---------- Seite und Erinnerungen ---------- */
+function drawPage(){
+  $('h').textContent=page.h;$('add').placeholder=page.ph;$('add').ariaLabel=page.todo?'Aufgabe hinzufügen':'Artikel hinzufügen';
+  $('note').placeholder=page.note;$('emT').textContent=page.empty[0];$('emP').textContent=page.empty[1];$('doneT').textContent=page.done;
+  $('bell').hidden=!page.todo||srv<2;if($('bell').hidden)openRem(false);
+}
+function openRem(on){$('remRow').hidden=!on;$('bell').ariaExpanded=on;$('rDate').value=on?dayStr(new Date(Date.now()+864e5)):'';$('rTime').value='09:00'}
+const two=n=>String(n).padStart(2,'0'),dayStr=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+const stamp=(d,t)=>new Date(d+'T'+(t||'09:00')).getTime();
+const atText=at=>{const d=new Date(at),n=new Date(),day=dayStr(d),t=two(d.getHours())+':'+two(d.getMinutes());
+  return(day===dayStr(n)?'Heute':day===dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1))?'Morgen':d.toLocaleDateString('de-CH',{weekday:'short',day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()&&{year:'numeric'})}))+', '+t};
+$('bell').onclick=()=>{openRem($('remRow').hidden);if(!$('remRow').hidden)$('rDate').focus()};
+const linkTo=kind=>listKey?location.href.split('#')[0]+'#'+kind+'='+listKey+(page.todo?'&seite='+page.id:''):kind==='liste'?CFG.link||'':'';
 let pdfUrl;
 async function showPdf(wait){
-  $('pOpen').hidden=true;$('pInfo').textContent='PDF wird vorbereitet …';if(!$('pdfView').open)$('pdfView').showModal();
+  $('pOpen').hidden=true;$('pInfo').textContent='PDF wird vorbereitet …';if(!$('pdfView').open)$('pdfView').showModal();$('pT').textContent=page.pdf+' als PDF';
   try{
     await wait;await loadPdf();
     if(!ready)return $('pInfo').textContent='Die Liste konnte nicht geladen werden. Bitte Verbindung prüfen.';
@@ -322,7 +364,7 @@ async function showPdf(wait){
     if(!n)return $('pInfo').textContent='Die Liste ist gerade leer.';
     if(pdfUrl)URL.revokeObjectURL(pdfUrl);
     $('pOpen').href=pdfUrl=URL.createObjectURL(makePdf());$('pOpen').hidden=false;
-    $('pInfo').textContent=n===1?'1 Artikel, aktueller Stand':n+' Artikel, aktueller Stand';
+    $('pInfo').textContent=(n===1?page.one:n+page.many)+', aktueller Stand';
   }catch{$('pInfo').textContent='Das PDF hat nicht geklappt. Bitte nochmals versuchen.'}
 }
 async function boot(){
@@ -362,11 +404,12 @@ function learn(name,cat,add){
 }
 function addText(t){
   if(!ready){toast('Einen Moment, die Liste lädt noch.');return false}
+  if(page.todo)return addTodo(t);
   const parts=t.split(/\n|;|,(?!\d)/).map(x=>x.trim()).filter(Boolean),dup=[],note=$('note').value.trim().slice(0,100);
   parts.forEach((p,i)=>{
     let{name,qty}=parse(p);name=name.slice(0,80);qty=qty.slice(0,30);
     name=name[0].toUpperCase()+name.slice(1);
-    const old=[...D.items].find(([,x])=>x.name.toLowerCase()===name.toLowerCase());
+    const old=[...D.items].find(([,x])=>!x.p&&x.name.toLowerCase()===name.toLowerCase());
     if(old){
       const[id,x]=old;if(!x.done&&!note&&!qty)dup.push(name);
       if(x.done&&remote)news.push(id);
@@ -379,9 +422,25 @@ function addText(t){
   if(parts.length)$('note').value='';
   return parts.length>0;
 }
-const all=()=>[...D.items].map(([id,x])=>({id,...x})).sort((a,b)=>a.t-b.t);
-const grouped=()=>{const o=all().filter(x=>!x.done);return NAMES.map(c=>[c,o.filter(x=>(NAMES.includes(x.cat)?x.cat:'Sonstiges')===c)]).filter(g=>g[1].length)};
-const li=x=>`<li class="${x.done?'done':''}"><button class="tick" id="t-${esc(x.id)}" data-tick="${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.name)} abhaken"><i><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></i></button><button class="item" id="i-${esc(x.id)}" data-edit="${esc(x.id)}"><b>${esc(x.name)}${x.note?`<small>${esc(x.note)}</small>`:''}</b><span>${esc(x.qty)}</span></button></li>`;
+function addTodo(t){
+  const parts=t.split('\n').map(x=>x.trim().slice(0,160)).filter(Boolean),note=$('note').value.trim().slice(0,100);if(!parts.length)return false;
+  let at=0;
+  if(!$('remRow').hidden){
+    at=stamp($('rDate').value,$('rTime').value);
+    if(!at){toast('Bitte ein Datum für die Erinnerung wählen.');return false}
+    if(at<=Date.now()){toast('Dieser Zeitpunkt ist schon vorbei.');return false}
+  }
+  parts.forEach((n,i)=>{const id=uid();if(remote&&srv>1)news.push(id);write('items',id,{p:page.id,name:n[0].toUpperCase()+n.slice(1),note,done:false,t:Date.now()+i,...(at&&{at})})});
+  if(at)remToast(at);$('note').value='';openRem(false);return true;
+}
+const remToast=at=>toast('Erinnerung: '+atText(at)+(granted()&&wants().includes(page.id)?'':'. Auf diesem Gerät sind Mitteilungen für '+page.tab+' noch aus.'));
+const all=()=>[...D.items].map(([id,x])=>({id,...x})).filter(x=>(pageById(x.p)?x.p:'einkauf')===page.id).sort((a,b)=>a.t-b.t);
+const TIME=['Überfällig','Heute','Demnächst','Ohne Erinnerung'];
+const when4=x=>!x.at?3:x.at<=Date.now()?0:dayStr(new Date(x.at))===dayStr(new Date())?1:2;
+const grouped=()=>{const o=all().filter(x=>!x.done);
+  if(page.todo)return TIME.map((c,i)=>[c,o.filter(x=>when4(x)===i).sort((a,b)=>(a.at||0)-(b.at||0))]).filter(g=>g[1].length);
+  return NAMES.map(c=>[c,o.filter(x=>(NAMES.includes(x.cat)?x.cat:'Sonstiges')===c)]).filter(g=>g[1].length)};
+const li=x=>`<li class="${x.done?'done':''}"><button class="tick" id="t-${esc(x.id)}" data-tick="${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}" aria-label="${esc(x.name)} abhaken"><i><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></i></button><button class="item" id="i-${esc(x.id)}" data-edit="${esc(x.id)}"><b>${esc(x.name)}${x.note?`<small>${esc(x.note)}</small>`:''}${x.at?`<small class="at${!x.done&&x.at<=Date.now()?' late':''}">${esc(atText(x.at))}</small>`:''}</b><span>${esc(x.qty)}</span></button></li>`;
 const last={};
 function put(id,html){
   if(last[id]===html)return;last[id]=html;
@@ -391,12 +450,14 @@ function put(id,html){
 function render(){
   const g=grouped(),done=all().filter(x=>x.done),open=g.reduce((n,x)=>n+x[1].length,0);
   $('count').textContent=ready?open:'';
+  const n={};for(const x of D.items.values())if(!x.done){const p=pageById(x.p)?x.p:'einkauf';n[p]=(n[p]||0)+1}
+  put('menu',PAGES.map(p=>`<a href="#seite=${p.id}" id="m-${p.id}" data-p="${p.id}"${p===page?' aria-current="page"':''}>${p.tab}${n[p.id]?`<i aria-label="${n[p.id]} offen">${n[p.id]}</i>`:''}</a>`).join(''));
   $('empty').hidden=!ready||open>0;
   put('groups',g.map(([c,x])=>`<section><h2>${esc(c)}</h2><ul>${x.map(li).join('')}</ul></section>`).join(''));
   $('doneBox').hidden=!done.length;put('done',done.map(li).join(''));
   const on=new Set(all().map(x=>x.name.toLowerCase())),seen=new Set;
   const sug=[...[...D.history.values()].sort((a,b)=>b.n-a.n).map(x=>x.name),...START].filter(n=>{const k=n.toLowerCase();return!on.has(k)&&!seen.has(k)&&seen.add(k)}).slice(0,6);
-  put('sug',ready?sug.map((n,i)=>`<button class="chip" id="s-${i}" data-add="${esc(n)}">${esc(n)}</button>`).join(''):'');
+  $('sug').hidden=!!page.todo;put('sug',ready&&!page.todo?sug.map((n,i)=>`<button class="chip" id="s-${i}" data-add="${esc(n)}">${esc(n)}</button>`).join(''):'');
   if($('send').open)drawSend();
 }
 let tt,undoFn;
@@ -408,31 +469,43 @@ function toast(m,undo){
 $('undo').onclick=()=>{undoFn?.();$('toast').hidePopover()};
 $('addForm').onsubmit=e=>{e.preventDefault();if(addText($('add').value))$('add').value='';$('add').focus()};
 $('add').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(t.trim().includes('\n')&&ready){e.preventDefault();addText(t.replace(/^[\s\-*•☐]+/gm,''))}});
+$('menu').onclick=e=>{const a=e.target.closest('[data-p]');if(a){e.preventDefault();goPage(a.dataset.p)}};
 let editing;
 $('list').onclick=e=>{
   const t=e.target.closest('[data-tick]'),d=e.target.closest('[data-edit]');
   if((t||d)&&!ready)return toast('Gerade keine Verbindung.');
   if(t){const x=D.items.get(t.dataset.tick);if(x)write('items',t.dataset.tick,{...x,done:!x.done})}
-  if(d){const x=D.items.get(editing=d.dataset.edit);if(!x)return;$('eName').value=x.name;$('eQty').value=x.qty||'';$('eNote').value=x.note||'';$('eCat').value=NAMES.includes(x.cat)?x.cat:'Sonstiges';$('edit').showModal()}
+  if(d){const x=D.items.get(editing=d.dataset.edit);if(!x)return;$('eName').value=x.name;$('eQty').value=x.qty||'';$('eNote').value=x.note||'';$('eCat').value=NAMES.includes(x.cat)?x.cat:'Sonstiges';
+    $('eT').textContent=page.edit;$('eQtyL').hidden=$('eCatL').hidden=!!page.todo;$('eRem').hidden=!page.todo||srv<2;$('eErr').hidden=true;$('eDate').value=x.at?dayStr(new Date(x.at)):'';$('eTime').value=x.at?two(new Date(x.at).getHours())+':'+two(new Date(x.at).getMinutes()):'';$('edit').showModal()}
 };
 $('sug').onclick=e=>{const b=e.target.closest('[data-add]');if(b)addText(b.dataset.add)};
 $('eCat').innerHTML=NAMES.map(n=>`<option>${esc(n)}</option>`).join('');
 $('eForm').onsubmit=e=>{e.preventDefault();const x=D.items.get(editing),name=$('eName').value.trim();if(!name)return;
+  if(x&&page.todo){
+    let at=x.at||0;
+    if(!$('eRem').hidden){
+      at=$('eDate').value?stamp($('eDate').value,$('eTime').value):0;
+      const bad=$('eTime').value&&!$('eDate').value?'Bitte auch ein Datum wählen.':at&&at!==x.at&&at<=Date.now()?'Dieser Zeitpunkt ist schon vorbei.':'';
+      $('eErr').textContent=bad;$('eErr').hidden=!bad;if(bad)return;
+    }
+    const y={...x,name,note:$('eNote').value.trim()};delete y.at;if(at)y.at=at;write('items',editing,y);$('edit').close();if(at&&at!==x.at)remToast(at);return;
+  }
   if(x){const cat=$('eCat').value;write('items',editing,{...x,name,qty:$('eQty').value.trim(),note:$('eNote').value.trim(),cat});if(cat!==x.cat||name!==x.name)learn(name,cat,0)}$('edit').close()};
-const remove=list=>{list.forEach(([id])=>write('items',id,null));toast(list.length===1?list[0][1].name+' entfernt':list.length+' Artikel entfernt',()=>list.forEach(([id,x])=>write('items',id,x)))};
+$('eNoRem').onclick=()=>{$('eDate').value=$('eTime').value='';$('eErr').hidden=true};
+const remove=list=>{list.forEach(([id])=>write('items',id,null));toast(list.length===1?list[0][1].name+' entfernt':list.length+page.many+' entfernt',()=>list.forEach(([id,x])=>write('items',id,x)))};
 $('eDel').onclick=()=>{const x=D.items.get(editing);$('edit').close();if(x)remove([[editing,x]])};
-$('clear').onclick=()=>{if(ready)remove([...D.items].filter(([,x])=>x.done))};
+$('clear').onclick=()=>{if(ready)remove(all().filter(x=>x.done).map(({id})=>[id,D.items.get(id)]))};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 /* ---------- Senden ---------- */
 const WHEN=['heute','heute Abend','morgen','am Wochenende'];
 let linkKind='liste',mode='list',when=WHEN[0],to='',adding=false,touched=false,downloads=null;
-const listText=()=>grouped().map(([c,x])=>`*${c}*\n`+x.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}${i.note?', '+i.note:''}`).join('\n')).join('\n\n');
+const listText=()=>grouped().map(([c,x])=>`*${c}*\n`+x.map(i=>`- ${i.name}${i.qty?' ('+i.qty+')':''}${i.note?', '+i.note:''}${i.at?', '+atText(i.at):''}`).join('\n')).join('\n\n');
 function message(){
   const l=listText(),u=linkKind&&linkTo(linkKind);
-  if(mode==='list')return l?'Einkaufsliste\n\n'+l:'Die Einkaufsliste ist gerade leer.';
-  return`Kleine Erinnerung: Kannst du ${when} einkaufen gehen?`+(u?(linkKind==='pdf'?'\n\nListe als PDF: ':'\n\nZur Liste: ')+u:'')+($('withList').checked&&l?'\n\n'+l:'');
+  if(mode==='list')return l?page.title+'\n\n'+l:'Die '+page.title+' ist gerade leer.';
+  return page.ask(when)+(u?(linkKind==='pdf'?'\n\nListe als PDF: ':'\n\nZur Liste: ')+u:'')+($('withList').checked&&l?'\n\n'+l:'');
 }
 function phone(s){
   let n=s.replace(/\(0\)/,'').replace(/[^\d+]/g,'');
@@ -480,14 +553,14 @@ function makePdf(){
   const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),cl=s=>String(s).replace(/[’‘]/g,"'").replace(/[^\x20-\xff]/g,'').trim();
   const day=new Date().toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   d.setFillColor(184,242,208).rect(0,0,210,42,'F');
-  d.setTextColor(23,22,15).setFont('helvetica','bold').setFontSize(28).text('Einkaufsliste',18,23);
+  d.setTextColor(23,22,15).setFont('helvetica','bold').setFontSize(28).text(page.pdf,18,23);
   d.setFont('helvetica','normal').setFontSize(12).text(cl(day),18,32);
   let y=56;const room=h=>{if(y+h>282){d.addPage();y=22}};
   for(const[c,x]of grouped()){
     room(20);d.setFont('helvetica','bold').setFontSize(11).setTextColor(102,100,90).text(cl(c),18,y);y+=8;
     for(const i of x){
       d.setFontSize(14).setFont('helvetica','normal');
-      const l=d.splitTextToSize(cl(i.name)||'Artikel',115),nt=i.note?(d.setFontSize(10),d.splitTextToSize(cl(i.note),135)):[],h=l.length*6+4+nt.length*4.5;d.setFontSize(14);room(h);
+      const l=d.splitTextToSize(cl(i.name)||'Eintrag',page.todo?160:115),sub=[i.note,i.at&&atText(i.at)].filter(Boolean).join(' - '),nt=sub?(d.setFontSize(10),d.splitTextToSize(cl(sub),135)):[],h=l.length*6+4+nt.length*4.5;d.setFontSize(14);room(h);
       d.setDrawColor(23,22,15).setLineWidth(.4).roundedRect(18,y-4.3,5,5,1,1);
       d.setTextColor(23,22,15).text(l,28,y);
       d.setTextColor(102,100,90).text(cl(i.qty||''),192,y,{align:'right'});
@@ -503,10 +576,10 @@ $('pdf').onclick=async()=>{
   if(!grouped().length)return say('Die Liste ist leer, es gibt noch nichts für ein PDF.');
   try{
     if(!window.jspdf){say('PDF wird vorbereitet …');await loadPdf()}
-    const n=new Date(),name=`Einkaufsliste-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.pdf`;
+    const n=new Date(),name=`${page.file}-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.pdf`;
     const blob=makePdf(),file=new File([blob],name,{type:'application/pdf'});
     if(!window.claude?.use){
-      if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Einkaufsliste'});return say('')}
+      if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:page.title});return say('')}
       const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
     }else{
       if(!downloads)return say('In dieser Ansicht lässt sich kein PDF speichern. Sende die Liste als Text.');
@@ -520,7 +593,9 @@ $('pdf').onclick=async()=>{
 window.claude?.use?.('downloads').then(d=>downloads=d,()=>{});
 window.claude?.hot?.snapshot?.(()=>({add:$('add').value}));
 window.claude?.hot?.ready?.(d=>{if(d?.add&&!$('add').value)$('add').value=d.add});
-render();boot();
+drawPage();render();boot();
+// Gruppen wie «Heute» und «Überfällig» mit der Zeit nachführen
+setInterval(()=>{if(page.todo)render()},30000);
 }
 </script>
 </body>

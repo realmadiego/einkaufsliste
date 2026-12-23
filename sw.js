@@ -20,9 +20,13 @@ addEventListener('fetch', e => {
 });
 addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(registration.showNotification(d.title || 'Einkaufsliste', { body: d.body || 'Es gibt etwas Neues.', icon: 'icon.png', lang: 'de' }));
+  e.waitUntil(registration.showNotification(d.title || 'Einkaufsliste', { body: d.body || 'Es gibt etwas Neues.', icon: 'icon.png', lang: 'de', data: { page: d.page } }));
 });
 addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(w => w[0] ? w[0].focus() : clients.openWindow('./')));
+  const page = e.notification.data?.page || 'einkauf';
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(w => {
+    if (!w[0]) return clients.openWindow('./#seite=' + page);
+    w[0].postMessage({ page }); return w[0].focus();
+  }));
 });
